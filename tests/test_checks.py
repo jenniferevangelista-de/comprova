@@ -1,0 +1,136 @@
+"""The rules the code enforces on the model, tested without a model."""
+
+import unittest
+from pathlib import Path
+
+from comprova import agent
+from comprova.evidence import Source
+
+
+def make_run(checks=None, texts=None, kinds=None, hashes=None):
+    texts = texts or {}
+    sources = {}
+    for sid, text in texts.items():
+        kind = (kinds or {}).get(sid, "screenshot" if sid.startswith("shot") else "voice_note")
+        sources[sid] = Source(id=sid, path=Path(f"{sid}.jpg"), kind=kind, text=text, sha256=(hashes or {}).get(sid, sid))
+    run = agent.Run(sources=sources, checks=checks or agent.Checks())
+    run.reads = dict(texts)
+    return run
+
+
+PIX_IN = "Pix recebido\nValor\nR$ 180,00\nQuem pagou\nMarta Souza\nID da transação\nE00000000202611101905EXEMPLO03"
+PIX_IN_AGAIN = "14:52 87%\nBanco Exemplo\nPix recebido\nValor\nR$ 180,00\nQuem pagou\nMarta Souza\nID da transação\nE00000000202611101905EXEMPLO03"
+PIX_OUT = "Pix enviado\nValor\nR$ 120,00\nPara quem\nGás do Bairro\nID da transação\nE00000000202611140815EXEMPLO05"
+VOICE = "Toda segunda e quarta eu faço a casa da dona Marta, ela me paga cento e oitenta cada vez."
+
+
+class Numbers(unittest.TestCase):
+    def test_formats(self):
+        self.assertIn(1250.0, agent.numbers_in("R$ 1.250,00"))
+        self.assertIn(1120.0, agent.numbers_in("$1,120.00"))
+        self.assertIn(180.0, agent.numbers_in("R$ 180,00"))
+        self.assertIn(62.5, agent.numbers_in("$62.50"))
+
+    def test_spoken(self):
+        self.assertIn(180.0, agent.numbers_in("cento e oitenta cada vez"))
+        self.assertIn(200.0, agent.numbers_in("recebi duzentos reais"))
+        self.assertIn(90.0, agent.numbers_in("ninety dollars in cash"))
+
+
+class Record(unittest.TestCase):
+    def rec(self, run, **kw):
+        return agent.tool_record_payment(run, kw)
+
+    def test_quote_must_be_in_source(self):
+        run = make_run(texts={"shot_1": PIX_IN})
+        with self.assertRaises(agent.Rejected):
+            self.rec(run, source_id="shot_1", amount=180, quote="R$ 1.800,00")
+        self.assertIn("recorded 180.00", self.rec(run, source_id="shot_1", amount=180, quote="R$ 180,00"))
+
+    def test_amount_must_be_in_quote(self):
+        run = make_run(texts={"shot_1": PIX_IN})
+        with self.assertRaises(agent.Rejected):
+            self.rec(run, source_id="shot_1", amount=108, quote="R$ 180,00")
+
+    def test_same_transaction_twice_counts_once(self):
+        run = make_run(texts={"shot_1": PIX_IN, "shot_2": PIX_IN_AGAIN})
+        self.rec(run, source_id="shot_1", amount=180, quote="R$ 180,00")
+        with self.assertRaises(agent.Rejected) as e:
+            self.rec(run, source_id="shot_2", amount=180, quote="R$ 180,00")
+        self.assertIn("shot_1", str(e.exception))
+
+    def test_money_sent_is_not_income(self):
+        run = make_run(texts={"shot_1": PIX_OUT})
+        with self.assertRaises(agent.Rejected):
+            self.rec(run, source_id="shot_1", amount=120, quote="R$ 120,00")
+
+    def test_voice_note_is_declared(self):
+        run = make_run(texts={"voice_1": VOICE})
+        self.rec(run, source_id="voice_1", amount=180, quote="cento e oitenta cada vez")
+        self.assertEqual(run.payments[0].kind, "declared")
+
+    def test_naive_lets_everything_through(self):
+        run = make_run(checks=agent.Checks.naive(), texts={"shot_1": PIX_IN, "shot_2": PIX_IN_AGAIN, "shot_3": PIX_OUT})
+        self.rec(run, source_id="shot_1", amount=180, quote="x")
+        self.rec(run, source_id="shot_2", amount=180, quote="x")
+        self.rec(run, source_id="shot_3", amount=120, quote="x")
+        self.assertEqual(agent.totals(run)["BRL"]["proven"], 480.0)
+
+    def test_finish_waits_for_every_source(self):
+        run = make_run(texts={"shot_1": PIX_IN})
+        run.sources["voice_1"] = Source(id="voice_1", path=Path("v.wav"), kind="voice_note")
+        with self.assertRaises(agent.Rejected):
+            agent.tool_finish(run, {})
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class FixesFromTraces(unittest.TestCase):
+    """Each test pins a fix that a real trace asked for."""
+
+    def test_voice_about_pix_is_not_counted_again(self):
+        run = make_run(texts={"voice_1": "Ela me paga cento e oitenta cada vez pelo PIX."})
+        out = agent._run_tool(run, "record_payment", '{"source_id":"voice_1","amount":180,"quote":"cento e oitenta cada vez pelo PIX"}', "c1")
+        self.assertTrue(out.startswith("REJECTED"))
+        self.assertEqual(run.payments, [])
+
+    def test_cash_voice_note_is_declared(self):
+        run = make_run(texts={"voice_2": "Recebi duzentos reais em dinheiro."})
+        agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":200,"quote":"duzentos reais em dinheiro"}', "c1")
+        self.assertEqual([(p.amount, p.kind) for p in run.payments], [(200.0, "declared")])
+
+    def test_wrong_amount_gets_the_right_one_as_a_hint(self):
+        run = make_run(texts={"voice_2": "Recebi cento e oitenta em dinheiro."})
+        out = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":118,"quote":"cento e oitenta em dinheiro"}', "c1")
+        self.assertIn("180.00", out)
+
+    def test_same_refused_call_three_times_sets_source_aside(self):
+        run = make_run(texts={"voice_2": "Recebi cento e oitenta em dinheiro."})
+        call = '{"source_id":"voice_2","amount":118,"quote":"cento e oitenta em dinheiro"}'
+        outs = [agent._run_tool(run, "record_payment", call, f"c{i}") for i in range(3)]
+        self.assertTrue(outs[2].startswith("STOP"))
+        self.assertIn("voice_2", run.review)
+        later = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":180,"quote":"cento e oitenta em dinheiro"}', "c9")
+        self.assertTrue(later.startswith("REJECTED"))
+        self.assertEqual(run.payments, [])
+
+    def test_naive_never_stops_loops(self):
+        run = make_run(checks=agent.Checks.naive(), texts={"voice_2": "cento e oitenta"})
+        call = '{"source_id":"voice_2","amount":118,"quote":"nope"}'
+        for i in range(4):
+            agent._run_tool(run, "record_payment", call, f"c{i}")
+        self.assertEqual(run.review, {})
+
+    def test_short_memory_sends_progress_and_a_valid_tail(self):
+        run = make_run(texts={"shot_1": PIX_IN})
+        msgs = [{"role": "system", "content": "S"}, {"role": "user", "content": "U"}]
+        for i in range(10):
+            msgs.append({"role": "assistant", "content": "", "tool_calls": [{"id": f"t{i}", "type": "function", "function": {"name": "list_sources", "arguments": "{}"}}]})
+            msgs.append({"role": "tool", "tool_call_id": f"t{i}", "content": "x"})
+        sent = agent._window(run, msgs)
+        self.assertLess(len(sent), len(msgs))
+        self.assertIn("PROGRESS SO FAR", sent[0]["content"])
+        self.assertEqual(sent[2]["role"], "assistant")
+        self.assertEqual(agent._window(make_run(checks=agent.Checks.naive()), msgs), msgs)

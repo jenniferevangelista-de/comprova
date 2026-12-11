@@ -1,0 +1,8 @@
+.venv/
+models/
+vendor-llama.cpp/
+samples/voices/
+traces_llama.log
+out/*.log
+__pycache__/
+*.pyc

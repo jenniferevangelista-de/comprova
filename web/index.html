@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comprova · proof of income for informal workers</title>
+<style>
+  :root { --ink:#18212f; --mute:#64708a; --line:#e3e7ef; --ok:#137a46; --bad:#b4372f; --acc:#2a5ca8; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,sans-serif; color:var(--ink); background:#f6f7fb }
+  header { padding:22px 28px; background:#fff; border-bottom:1px solid var(--line) }
+  h1 { margin:0; font-size:24px } .tag { color:var(--mute) }
+  main { display:grid; grid-template-columns: 300px 1fr; gap:18px; padding:18px 28px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px }
+  .who button { display:block; width:100%; text-align:left; margin:6px 0; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; font:inherit }
+  .who button.on { border-color:var(--acc); box-shadow:0 0 0 2px #2a5ca822 }
+  .files { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px }
+  .files img { width:100%; border-radius:6px; border:1px solid var(--line) }
+  .files .audio { font-size:12px; padding:8px; background:#f1f4fa; border-radius:6px; grid-column:span 3 }
+  .go { margin-top:12px; width:100%; padding:12px; font:600 16px system-ui; color:#fff; background:var(--acc); border:0; border-radius:10px; cursor:pointer }
+  .go:disabled { opacity:.5 }
+  .log { font:13px/1.45 ui-monospace,monospace; max-height:62vh; overflow:auto }
+  .ev { padding:6px 8px; border-left:3px solid var(--line); margin:4px 0; background:#fafbfe }
+  .ev.model { border-color:var(--acc) } .ev.tool { border-color:#8a63d2 } .ev.rej { border-color:var(--bad); background:#fff4f3 }
+  .ev .t { color:var(--mute); margin-right:6px }
+  .sum { font-size:18px; margin:10px 0 }
+  iframe { width:100%; height:70vh; border:1px solid var(--line); border-radius:10px; background:#fff }
+  .note { font-size:12px; color:var(--mute) }
+</style>
+<header>
+  <h1>Comprova</h1>
+  <div class="tag">Payment screenshots and voice notes in, an income statement out. Every amount points to the words that prove it.</div>
+</header>
+<main>
+  <section class="card who">
+    <b>Whose proof?</b>
+    <button data-who="cida" class="on">🇧🇷 Cida, house cleaner (Pix + voice notes, Portuguese)</button>
+    <button data-who="carlos">🇺🇸 Carlos, delivery rider (payment app + voice note, English)</button>
+    <div class="files" id="files"></div>
+    <button class="go" id="go">Build the statement</button>
+    <p class="note">Sample data: fictional people and a fictional bank. The model is an open model running on this machine. Every step is traced in Sentry.</p>
+  </section>
+  <section class="card">
+    <div class="sum" id="sum">Each model call and tool run will show here as it happens.</div>
+    <div class="log" id="log"></div>
+    <iframe id="out" hidden></iframe>
+  </section>
+</main>
+<script>
+let who = "cida";
+const $ = (s) => document.querySelector(s);
+async function showFiles() {
+  const fs = await (await fetch(`/files/${who}`)).json();
+  $("#files").innerHTML = fs.map(f => f.kind === "screenshot"
+    ? `<img src="/sample/${who}/${f.name}" title="${f.name}">`
+    : `<div class="audio">🎙️ ${f.name}<br><audio controls src="/sample/${who}/${f.name}" style="width:100%"></audio></div>`).join("");
+}
+document.querySelectorAll(".who button[data-who]").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".who button[data-who]").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); who = b.dataset.who; showFiles();
+});
+$("#go").onclick = () => {
+  $("#go").disabled = true; $("#log").innerHTML = ""; $("#out").hidden = true;
+  $("#sum").textContent = "Working…";
+  const es = new EventSource(`/run/${who}`);
+  es.onmessage = (m) => {
+    const ev = JSON.parse(m.data); const d = document.createElement("div");
+    if (ev.kind === "model") {
+      d.className = "ev model";
+      d.innerHTML = `<span class="t">${ev.t}s</span>🤖 ` + (ev.calls.length ? ev.calls.map(c => `${c[0]}(${c[1]})`).join("<br>") : (ev.text || ""));
+    } else if (ev.kind === "tool") {
+      d.className = "ev tool" + (/^(REJECTED|ERROR)/.test(ev.result) ? " rej" : "");
+      d.innerHTML = `<span class="t">${ev.t}s</span>🔧 ${ev.name} → ${ev.result.slice(0, 220).replace(/</g, "&lt;")}`;
+    } else if (ev.kind === "done") {
+      es.close(); $("#go").disabled = false;
+      const t = Object.entries(ev.totals).map(([c, v]) => `${c}: proven ${v.proven.toFixed(2)} · declared ${v.declared.toFixed(2)}`).join(" | ");
+      $("#sum").innerHTML = `✅ Done in ${ev.t}s · ${ev.steps} model calls · ${ev.tokens[0] + ev.tokens[1]} tokens · ${ev.rejected} refused by the checks<br><b>${t}</b>`;
+      $("#out").src = `/statement/${who}?t=${Date.now()}`; $("#out").hidden = false; return;
+    } else if (ev.kind === "error") {
+      es.close(); $("#go").disabled = false; $("#sum").textContent = "Error: " + ev.message; return;
+    }
+    $("#log").appendChild(d); $("#log").scrollTop = 1e9;
+  };
+};
+showFiles();
+</script>
+</html>
