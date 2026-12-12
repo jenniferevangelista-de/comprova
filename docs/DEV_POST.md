@@ -17,8 +17,6 @@ She sends what she already has: the receipts in her phone, plus a voice note (*"
 - **declared** cash: from the voice note, shown separately;
 - **not counted**, with the reason.
 
-The same agent works for a delivery rider in the US with app receipts.
-
 - **Model:** Qwen2.5-3B-Instruct (open weights, Q4) on llama.cpp, one CPU, no cloud.
 - **Tools:** RapidOCR for screenshots, faster-whisper for voice notes, and four agent tools (`list_sources`, `read_source`, `record_payment`, `finish`).
 - **Harness:** my own Python loop over the OpenAI-compatible API.
@@ -33,7 +31,7 @@ https://github.com/jenniferevangelista-de/comprova
 
 ## How I Traced My Agent with Sentry
 
-Sentry Python SDK 3.x, with spans written by hand using the `gen_ai` conventions (the loop is mine, so no auto-integration applies):
+Sentry Python SDK 3.x, with spans written by hand using the `gen_ai` conventions. The loop is mine, so I turned the automatic OpenAI integration **off** (`disabled_integrations=[OpenAIIntegration()]`): left on, it added a second chat span with the same token usage under each of mine, and every call counted twice. The spans:
 
 - `invoke_agent comprova`: one per run. It carries which checks are on, steps, tokens, payments, refusals, and sources set aside.
 - `chat qwen2.5-3b-instruct`: every model call. It carries input/output messages, tool definitions, `gen_ai.usage.input_tokens` and `output_tokens`.
@@ -52,7 +50,9 @@ SCREENSHOT: AI Agents dashboard (Overview / Tools)
 | v2, loop breaker + short memory | 40 (limit) | 48,474 | 462 s | R$ 1,760 + 380, never finished ❌ |
 | v3, done means done | 21 | 24,376 | 154 s | **R$ 1,760 + 200 ✅** |
 
-Same 3B model on a CPU in every row; only the code around it changed.
+Same 3B model on a CPU in every row. Tokens and steps compare across all rows. **Time only compares v2 with v3**: v0 and v1 ran on a slower day of the same shared machine (about 35 ms per input token, against 5.9 ms for v3), so most of v0's 1,177 s is the machine, not the code.
+
+**Cost:** $0 in API fees, since the model runs on my own CPU, so Sentry shows no price for these calls. What a statement costs is CPU time: for v3, 154 s, of which about 143 s is model calls and the rest is OCR and Whisper. The same 25k input and 1k output tokens on a small hosted model would be a fraction of a cent; the point of running locally is that the worker's payslips never leave the machine.
 
 ### 2. What went wrong
 
@@ -67,7 +67,7 @@ Same 3B model on a CPU in every row; only the code around it changed.
 
 Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole history was resent every step (32.5k input tokens for 808 output).
 
-**v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse. The model sent **the exact same refused call nine times in a row**. Same arguments, same `Rejected` reason, about a minute of CPU each. The guard worked; the agent was stuck.
+**v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two of them hit the 600 s client timeout and were retried. The run never reached `finish`. The guard worked; the agent was stuck.
 
 SCREENSHOT: trace waterfall with the repeated red `record_payment` spans
 
@@ -78,14 +78,16 @@ SCREENSHOT: trace waterfall with the repeated red `record_payment` spans
 - **Short memory.** The model gets the instructions, a progress note kept by the app, and the last few turns.
 
 **v2:** the proven total was right, and the trace showed two new problems.
-- The run hit the 40-step limit without calling `finish`. The waterfall shows `read_source` spans on screenshots that were already recorded. Short memory had dropped the turns where they were settled, so the model went back to check.
+- The run hit the 40-step limit. The model did call `finish` once, at about 151 s, and was refused ("you have not read shot_2…shot_6"); after that, the waterfall shows `read_source` spans on screenshots that were already recorded. Short memory had dropped the turns where they were settled, so the model kept going back to check.
+- The loop breaker set aside voice_2 "for a person" **after** its R$ 200 had already been recorded, so the same cash was both counted and flagged. The refused calls in between offered the same 200 again with a payer the voice note never mentions.
 - Declared cash came out at 380 instead of 200. The `record_payment` span for the voice note shows `quote: "cento e oitenta"`. The audio says *"cento e oitenta cada vez pelo PIX"*. The guard only looked at the words the model chose to copy, and the model left out "pelo PIX".
 
 **v3:**
-- **Done means done.** Reading a settled source returns one line ("shot_3 is already done: recorded 180.00 BRL") instead of the screenshot text. Once every source is settled, every tool result ends with "Every source is done. Call finish now."
-- **The guard reads the sentence, not the quote.** It finds the sentence the quote comes from and checks that.
+- **Done means done.** Reading a settled source returns one line (in the v3 trace: "voice_1 is already done: nothing to add…") instead of the raw text. Once every source is settled, every tool result ends with "Every source is done. Call finish now."
+- **The guard reads the sentence, not the quote.** It finds the sentence the quote comes from and checks that. Honest note: in the v3 runs the model happened to quote the whole sentence, so the trace doesn't show this fix firing; a unit test does (a short "cento e oitenta" quote is now refused).
+- **A counted source is finished, not doubtful**, and the same cash from one voice note counts once.
 
-Result: 21 steps, 24k input tokens, 154 seconds, and **R$ 1,760 proven + R$ 200 cash**, Cida's real month.
+Result: 21 steps, 24k input tokens, 154 seconds, and **R$ 1,760 proven + R$ 200 cash**, Cida's real month. A second v3 run also got it right (20 steps, 208 s).
 
 SCREENSHOT: v2 vs v3 trace side by side
 
@@ -95,6 +97,6 @@ SCREENSHOTS (4)
 
 ## Bonus
 
-- **Broken tool calls:** every refusal is an error span with its reason. The 9× loop was found by grouping identical `gen_ai.tool.call.arguments`.
-- **Wasted tokens:** history resend (v0), the refused-call loop (v1) and re-reading settled sources (v2), all visible in the per-span token usage. v3 uses half the input tokens of v2.
+- **Broken tool calls:** every refusal is an error span with its reason, so the loop shows up as a column of red `record_payment` spans with the same arguments. The very first run also crashed on my own code (`'Span' object has no attribute 'set_status'`, an SDK 3.x API change), and Sentry caught it as an error event.
+- **Wasted tokens:** history resend (v0), the refused-call loop (v1), re-reading settled sources (v2), and my own double instrumentation (every chat call recorded twice until I turned the OpenAI integration off). v3 uses half the input tokens of v2.
 - **Conversations:** one per statement.

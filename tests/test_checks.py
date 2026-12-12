@@ -169,3 +169,20 @@ class VoiceSentence(unittest.TestCase):
         run = make_run(texts={"voice_2": "Na sexta a Dona Joana me deu duzentos reais em dinheiro."})
         out = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":200,"quote":"duzentos reais"}', "c1")
         self.assertNotIn("REJECTED", out)
+
+
+class V3Fixes(unittest.TestCase):
+    def test_voice_cash_counts_once(self):
+        run = make_run(texts={"voice_2": "Na sexta a Dona Joana me deu duzentos reais em dinheiro."})
+        agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":200,"quote":"duzentos reais"}', "c1")
+        out = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":200,"quote":"duzentos reais","payer":"Dona Marta"}', "c2")
+        self.assertIn("already recorded", out)
+        self.assertEqual(len(run.payments), 1)
+
+    def test_loop_on_a_recorded_source_is_not_sent_to_a_person(self):
+        run = make_run(texts={"voice_2": "Na sexta a Dona Joana me deu duzentos reais em dinheiro."})
+        agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":200,"quote":"duzentos reais"}', "c1")
+        for i in range(3):
+            out = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":350,"quote":"trezentos e cinquenta"}', f"x{i}")
+        self.assertIn("already done", out)
+        self.assertNotIn("voice_2", run.review)

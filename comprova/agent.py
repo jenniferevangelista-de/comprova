@@ -331,6 +331,13 @@ def tool_record_payment(run: Run, args: dict) -> str:
             if span:
                 span.set_attribute("comprova.duplicate_of", (dupe[0].source_id if dupe else "same file"))
             raise Rejected(f"already recorded from {dupe[0].source_id if dupe else 'an identical screenshot'}; one payment counts once")
+    if c.no_duplicates and src.kind == "voice_note":
+        # The v2 trace showed the same cash from one voice note offered again with a made-up payer.
+        dupe = [p for p in run.payments if p.source_id == sid and abs(p.amount - amount) < 0.005]
+        if dupe:
+            if span:
+                span.set_attribute("comprova.duplicate_of", sid)
+            raise Rejected(f"already recorded from {sid}; one payment counts once")
 
     p = Payment(
         source_id=sid,
@@ -482,6 +489,13 @@ def _run_tool(run: Run, name: str, raw_args: str, call_id: str) -> str:
             span.set_attribute("comprova.same_refusal_count", run.refusals[key])
             sid = str(args.get("source_id", ""))
             if run.checks.stop_loops and run.refusals[key] >= 3 and sid in run.sources:
+                done = settled(run, sid)
+                if done.startswith("recorded"):
+                    # The v2 trace showed a source that was already counted also being sent "to a person":
+                    # a source with a recorded payment is finished, not doubtful.
+                    span.set_attribute("error.type", "LoopStopped")
+                    return (f"STOP: you sent this same call {run.refusals[key]} times and it was refused each time. "
+                            f"{sid} is already done: {done}. Go to the next source.")
                 run.review[sid] = str(e)
                 span.set_attribute("error.type", "LoopStopped")
                 return (f"STOP: you sent this same call {run.refusals[key]} times and it was refused each time. "

@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 
 import sentry_sdk
+from sentry_sdk.integrations.openai import OpenAIIntegration
 from sentry_sdk.transport import Transport
 
 
@@ -42,6 +43,9 @@ def init(release: str = "comprova@0.1.0", local_file: Path | None = None) -> str
         release=release,
         environment=os.environ.get("COMPROVA_ENV", "demo"),
         data_collection={"gen_ai": {"inputs": True, "outputs": True}},
+        # The agent loop creates its own gen_ai.chat spans. Left on, the automatic OpenAI integration adds a
+        # second chat span with the same token usage under each one, so dashboards count every call twice.
+        disabled_integrations=[OpenAIIntegration()],
     )
     if dsn:
         sentry_sdk.init(dsn=dsn, **kw)
