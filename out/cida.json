@@ -10,10 +10,10 @@
     "short_memory": true,
     "done_means_done": true
   },
-  "seconds": 208.1,
-  "steps": 20,
-  "tokens_in": 23193,
-  "tokens_out": 823,
+  "seconds": 154.3,
+  "steps": 21,
+  "tokens_in": 24376,
+  "tokens_out": 927,
   "finished": true,
   "totals": {
     "BRL": {
@@ -27,7 +27,7 @@
       "amount": 200.0,
       "currency": "BRL",
       "date": "",
-      "payer": "dona Lucia",
+      "payer": "Dona Lúcia",
       "quote": "200 reais em dinheiro, em mãos",
       "kind": "declared",
       "txn": ""
@@ -37,7 +37,7 @@
       "amount": 180.0,
       "currency": "BRL",
       "date": "2026-11-03",
-      "payer": "Marta Souza",
+      "payer": "Marta Souza (ficticia)",
       "quote": "R$ 180,00",
       "kind": "proven",
       "txn": "E00000000202611031842EXEMPL001"
@@ -47,7 +47,7 @@
       "amount": 150.0,
       "currency": "BRL",
       "date": "2026-11-05",
-      "payer": "Joana Pereira",
+      "payer": "Joana Pereira (ficticia)",
       "quote": "R$ 150,00",
       "kind": "proven",
       "txn": "E00000000202611051710EXEMPL002"
@@ -57,7 +57,7 @@
       "amount": 180.0,
       "currency": "BRL",
       "date": "2026-11-10",
-      "payer": "Marta Souza",
+      "payer": "Marta Souza (ficticia)",
       "quote": "R$ 180,00",
       "kind": "proven",
       "txn": "E00000000202611101905EXEMPL003"
@@ -67,7 +67,7 @@
       "amount": 1250.0,
       "currency": "BRL",
       "date": "2026-11-12",
-      "payer": "Joana Pereira",
+      "payer": "Joana Pereira (ficticia)",
       "quote": "R$ 1.250,00",
       "kind": "proven",
       "txn": "E00000000202611120930EXEMPL004"
@@ -92,16 +92,20 @@
         "amount": 180.0,
         "quote": "R$ 180,00",
         "date": "2026-11-10",
-        "payer": "Marta Souza"
+        "payer": "Marta Souza (ficticia)"
       },
       "why": "already recorded from shot_3; one payment counts once"
     },
     {
-      "tool": "finish",
+      "tool": "record_payment",
       "args": {
-        "note": "Income statement for this month has been recorded."
+        "source_id": "shot_6",
+        "amount": 150.0,
+        "quote": "R$ 150,00",
+        "date": "2026-11-14",
+        "payer": "Joana Pereira (ficticia)"
       },
-      "why": "not done yet: you have not read shot_6"
+      "why": "read shot_6 first"
     },
     {
       "tool": "record_payment",

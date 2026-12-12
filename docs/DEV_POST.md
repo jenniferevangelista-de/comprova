@@ -45,7 +45,14 @@ SCREENSHOT: AI Agents dashboard (Overview / Tools)
 ## What the Traces Showed
 
 ### 1. Performance
-TABLE from docs/RESULTS.md: steps, input tokens, seconds, totals for v0 / v1 / v2.
+| Version | Steps | Input tokens | Time | Result |
+|---|---|---|---|---|
+| v0, no checks | 18 | 32,505 | 1,177 s | R$ 2,060 + 318 ❌ |
+| v1, guards | 11+ | 16,383+ | - | stuck in a loop ❌ |
+| v2, loop breaker + short memory | 40 (limit) | 48,474 | 462 s | R$ 1,760 + 380, never finished ❌ |
+| v3, done means done | 21 | 24,376 | 154 s | **R$ 1,760 + 200 ✅** |
+
+Same 3B model on a CPU in every row; only the code around it changed.
 
 ### 2. What went wrong
 
@@ -70,7 +77,17 @@ SCREENSHOT: trace waterfall with the repeated red `record_payment` spans
 - **A loop breaker.** Three identical refusals set that source aside for a person (`error.type=LoopStopped`), and the statement lists it under "for a person to check".
 - **Short memory.** The model gets the instructions, a progress note kept by the app, and the last few turns.
 
-v2 RESULT and SCREENSHOT
+**v2:** the proven total was right, and the trace showed two new problems.
+- The run hit the 40-step limit without calling `finish`. The waterfall shows `read_source` spans on screenshots that were already recorded. Short memory had dropped the turns where they were settled, so the model went back to check.
+- Declared cash came out at 380 instead of 200. The `record_payment` span for the voice note shows `quote: "cento e oitenta"`. The audio says *"cento e oitenta cada vez pelo PIX"*. The guard only looked at the words the model chose to copy, and the model left out "pelo PIX".
+
+**v3:**
+- **Done means done.** Reading a settled source returns one line ("shot_3 is already done: recorded 180.00 BRL") instead of the screenshot text. Once every source is settled, every tool result ends with "Every source is done. Call finish now."
+- **The guard reads the sentence, not the quote.** It finds the sentence the quote comes from and checks that.
+
+Result: 21 steps, 24k input tokens, 154 seconds, and **R$ 1,760 proven + R$ 200 cash**, Cida's real month.
+
+SCREENSHOT: v2 vs v3 trace side by side
 
 ## Traces and Screenshots
 
@@ -79,5 +96,5 @@ SCREENSHOTS (4)
 ## Bonus
 
 - **Broken tool calls:** every refusal is an error span with its reason. The 9× loop was found by grouping identical `gen_ai.tool.call.arguments`.
-- **Wasted tokens:** history resend (v0) and the loop (v1), both visible in the per-span token usage.
+- **Wasted tokens:** history resend (v0), the refused-call loop (v1) and re-reading settled sources (v2), all visible in the per-span token usage. v3 uses half the input tokens of v2.
 - **Conversations:** one per statement.
