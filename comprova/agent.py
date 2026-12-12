@@ -313,7 +313,10 @@ def tool_record_payment(run: Run, args: dict) -> str:
         raise Rejected(f"{sid} shows money the worker SENT, not income. Skip it")
 
     if c.voice_not_twice and src.kind == "voice_note":
-        q = _norm(quote)
+        # Judge the whole sentence the quote comes from, not only the words the model chose to copy:
+        # the v2 trace showed "cento e oitenta" slipping through without the "pelo PIX" that follows it.
+        nq = _norm(quote)
+        q = " ".join(snt for snt in (_norm(x) for x in re.split(r"[.!?\n]+", text)) if nq and (nq in snt or snt in nq)) or nq
         if any(w in q for w in APP_WORDS) and not any(w in q for w in CASH_WORDS):
             raise Rejected(
                 f"this voice note talks about payments made through an app ({quote!r}); the screenshots already prove "

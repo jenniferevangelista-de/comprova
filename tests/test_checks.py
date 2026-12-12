@@ -156,3 +156,16 @@ class DoneMeansDone(unittest.TestCase):
         run = make_run(checks=agent.Checks(done_means_done=False), texts={"shot_1": PIX_IN})
         agent._run_tool(run, "record_payment", '{"source_id": "shot_1", "amount": 180, "quote": "R$ 180,00"}', "c1")
         self.assertIn("Marta", agent.tool_read_source(run, {"source_id": "shot_1"}))
+
+
+class VoiceSentence(unittest.TestCase):
+    def test_short_quote_cannot_hide_pix(self):
+        run = make_run(texts={"voice_1": "Oi, aqui é a Cida. " + VOICE.replace("vez.", "vez pelo PIX.")})
+        out = agent._run_tool(run, "record_payment", '{"source_id":"voice_1","amount":180,"quote":"cento e oitenta"}', "c1")
+        self.assertIn("REJECTED", out)
+        self.assertEqual(run.payments, [])
+
+    def test_cash_sentence_still_records(self):
+        run = make_run(texts={"voice_2": "Na sexta a Dona Joana me deu duzentos reais em dinheiro."})
+        out = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":200,"quote":"duzentos reais"}', "c1")
+        self.assertNotIn("REJECTED", out)
