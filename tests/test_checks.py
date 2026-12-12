@@ -134,3 +134,25 @@ class FixesFromTraces(unittest.TestCase):
         self.assertIn("PROGRESS SO FAR", sent[0]["content"])
         self.assertEqual(sent[2]["role"], "assistant")
         self.assertEqual(agent._window(make_run(checks=agent.Checks.naive()), msgs), msgs)
+
+
+class DoneMeansDone(unittest.TestCase):
+    def test_settled_source_is_not_handed_back(self):
+        run = make_run(texts={"shot_1": PIX_IN})
+        agent._run_tool(run, "record_payment", '{"source_id": "shot_1", "amount": 180, "quote": "R$ 180,00"}', "c1")
+        out = agent.tool_read_source(run, {"source_id": "shot_1"})
+        self.assertIn("already done", out)
+        self.assertIn("call finish", out)
+        self.assertNotIn("Marta", out)
+
+    def test_duplicate_counts_as_settled(self):
+        run = make_run(texts={"shot_3": PIX_IN, "shot_4": PIX_IN_AGAIN}, hashes={"shot_3": "a", "shot_4": "b"})
+        agent._run_tool(run, "record_payment", '{"source_id": "shot_3", "amount": 180, "quote": "R$ 180,00"}', "c1")
+        agent._run_tool(run, "record_payment", '{"source_id": "shot_4", "amount": 180, "quote": "R$ 180,00"}', "c2")
+        self.assertTrue(agent.settled(run, "shot_4"))
+        self.assertEqual(agent.open_sources(run), [])
+
+    def test_off_gives_raw_text_again(self):
+        run = make_run(checks=agent.Checks(done_means_done=False), texts={"shot_1": PIX_IN})
+        agent._run_tool(run, "record_payment", '{"source_id": "shot_1", "amount": 180, "quote": "R$ 180,00"}', "c1")
+        self.assertIn("Marta", agent.tool_read_source(run, {"source_id": "shot_1"}))

@@ -106,6 +106,7 @@ class Checks:
     voice_not_twice: bool = True  # a voice note about app/Pix payments does not add them again on top of the screenshots
     stop_loops: bool = True  # the same refused call 3 times: set the source aside for a person and move on
     short_memory: bool = True  # send the model a progress note + recent turns, not the whole history every step
+    done_means_done: bool = True  # a source already settled is not handed back as raw text, and the app says when to finish
 
     @classmethod
     def naive(cls) -> "Checks":
@@ -218,12 +219,38 @@ def tool_list_sources(run: Run, _: dict) -> str:
     return json.dumps([{"source_id": s.id, "kind": s.kind, "file": s.path.name} for s in run.sources.values()])
 
 
+FINAL_REFUSALS = ("already recorded", "voice note talks about", "SENT", "not income")
+
+
+def settled(run: Run, sid: str) -> str:
+    """How a source was settled, or '' if it still needs work."""
+    got = [p for p in run.payments if p.source_id == sid]
+    if got:
+        return "recorded " + ", ".join(f"{p.amount:.2f} {p.currency} ({p.kind})" for p in got)
+    if sid in run.review:
+        return "set aside for a person"
+    for r in run.rejected:
+        if r["tool"] == "record_payment" and str(r["args"].get("source_id")) == sid and any(k in r["why"] for k in FINAL_REFUSALS):
+            return "nothing to add (" + r["why"].split(";")[0][:80] + ")"
+    return ""
+
+
+def open_sources(run: Run) -> list[str]:
+    return [s for s in run.sources if s not in run.reads or not settled(run, s)]
+
+
 def tool_read_source(run: Run, args: dict) -> str:
     sid = str(args.get("source_id", ""))
     src = run.sources.get(sid)
     if src is None:
         raise KeyError(f"no source called {sid!r}; call list_sources")
     span = sentry_sdk.get_current_span()
+    if run.checks.done_means_done and sid in run.reads and settled(run, sid):
+        if span:
+            span.set_attribute("comprova.already_settled", True)
+        left = [s for s in open_sources(run) if s != sid]
+        return (f"{sid} is already done: {settled(run, sid)}. Do not record it again. "
+                + (f"Still open: {', '.join(left)}." if left else "Every source is done: call finish now."))
     if run.checks.read_once and sid in run.reads:
         if span:
             span.set_attribute("comprova.cache_hit", True)
@@ -532,6 +559,8 @@ def run_agent(
                 continue
             for tc in calls:
                 result = _run_tool(run, tc.function.name, tc.function.arguments, tc.id)
+                if checks.done_means_done and not run.finished and tc.function.name != "finish" and not open_sources(run):
+                    result += "\nEvery source is done. Call finish now."
                 emit("tool", name=tc.function.name, args=tc.function.arguments, result=result)
                 messages.append({"role": "tool", "tool_call_id": tc.id, "content": result})
         agent_span.set_attribute("gen_ai.usage.input_tokens", tokens_in)
