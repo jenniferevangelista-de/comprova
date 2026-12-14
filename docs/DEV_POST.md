@@ -10,7 +10,7 @@ tags: devchallenge, sentrychallenge, ai, python
 
 **Comprova** ("it proves") turns payment screenshots and voice notes into a **proof-of-income statement where every amount points to its proof**.
 
-Cida cleans houses in Florianópolis, Brazil. She earns about R$ 3,000 a month, all by **Pix** (Brazil's free instant payment, used by 150M+ people, like Venmo) and some in cash. To rent an apartment she was asked for three payslips. She has none: around 40 million Brazilians work without one.
+Cida cleans houses in Florianópolis, Brazil. She earns about R$ 3,000 a month, all by **Pix** (Brazil's free instant payment, used by most adults there, like Venmo) and some in cash. To rent an apartment she was asked for three payslips. She has none, like tens of millions of Brazilians who work informally.
 
 She sends what she already has: the receipts in her phone, plus a voice note (*"Mondays and Wednesdays I clean for Dona Marta, she pays me one-eighty each time"*). Comprova sorts it into:
 - **proven** income: each line quotes the screenshot word for word;
@@ -69,7 +69,7 @@ Same 3B model on a CPU in every row. Tokens and steps compare across all rows. *
 
 Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole history was resent every step (32.5k input tokens for 808 output).
 
-**v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two of them hit the 600 s client timeout and were retried. The run never reached `finish`. The guard worked; the agent was stuck.
+**v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two `chat` spans end in an error at exactly 600 s, the client timeout. The run never reached `finish`. The guard worked; the agent was stuck.
 
 ### 3. How I fixed it
 
@@ -78,7 +78,7 @@ Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole histor
 - **Short memory.** The model gets the instructions, a progress note kept by the app, and the last few turns.
 
 **v2:** the proven total was right, and the trace showed two new problems.
-- The run hit the 40-step limit. The model did call `finish` once, at about 151 s, and was refused ("you have not read shot_2…shot_6"); after that, the waterfall shows `read_source` spans on screenshots that were already recorded. Short memory had dropped the turns where they were settled, so the model kept going back to check.
+- The run hit the 40-step limit. The model did call `finish` once, at about 160 s, and was refused ("you have not read shot_2…shot_6"); after that, the waterfall shows `read_source` spans on screenshots that were already recorded. Short memory had dropped the turns where they were settled, so the model kept going back to check.
 - The loop breaker set aside voice_2 "for a person" **after** its R$ 200 had already been recorded, so the same cash was both counted and flagged. The refused calls in between offered the same 200 again with a payer the voice note never mentions.
 - Declared cash came out at 380 instead of 200. The `record_payment` span for the voice note shows `quote: "cento e oitenta"`. The audio says *"cento e oitenta cada vez pelo PIX"*. The guard only looked at the words the model chose to copy, and the model left out "pelo PIX".
 
@@ -117,11 +117,11 @@ Two more lessons from the traces went into v4: model calls that fail with a conn
 ## Traces and Screenshots
 
 - Sentry project `comprova`. Traces: naive before `87aa39b52ca9459088f1174ba87f56fc`, Cida `25bd8970bc9547dc93c32abec421524d`, Jorge `4e7e992e94804f9a81d9421710a506df`, Rosa `8457b9f84b3d4acb85cf1dd2e40cda94`, Carlos `79fa60c5e610489890ae23d293f70b4a`, Tereza `d56b57b90760491f82721b907d8f65f1`.
-- The images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand.
+- The images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand; the only words that are mine are the "wrong" notes in the before column, checked against the month's known answer.
 - Honest note: v0 to v3 were traced with the same spans into local JSONL files ([`traces/`](https://github.com/jenniferevangelista-de/comprova/tree/main/traces)) before I connected a Sentry project; the v0 bugs shown in Sentry come from re-running the naive agent there.
 
 ## Bonus
 
-- **Broken tool calls:** every refusal is an error span with its reason, so the loop shows up as a column of red `record_payment` spans with the same arguments. The very first run also crashed on my own code (`'Span' object has no attribute 'set_status'`, an SDK 3.x API change), and Sentry caught it as an error event.
+- **Broken tool calls:** every refusal is an error span with its reason, so the loop shows up as a column of red `record_payment` spans with the same arguments. The v0 run also hit a bug in my own tool code (`TypeError: open() got an unexpected keyword argument 'metadata_errors'`), and the SDK captured it as an error event, with the stack frame in `_run_tool`.
 - **Wasted tokens:** history resend (v0), the refused-call loop (v1), re-reading settled sources (v2), and my own double instrumentation (every chat call recorded twice until I turned the OpenAI integration off). v3 uses half the input tokens of v2.
 - **Conversations:** one per statement.

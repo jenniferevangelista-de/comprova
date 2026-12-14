@@ -108,6 +108,7 @@ class Checks:
     short_memory: bool = True  # send the model a progress note + recent turns, not the whole history every step
     done_means_done: bool = True  # a source already settled is not handed back as raw text, and the app says when to finish
     sane_dates: bool = True  # a screenshot with an impossible date, or a date outside the month, goes to a person, not into the total
+    close_when_done: bool = True  # every source settled and the model repeats a stopped call: the app closes the statement itself
 
     @classmethod
     def naive(cls) -> "Checks":
@@ -309,6 +310,11 @@ def settled(run: Run, sid: str) -> str:
 
 def open_sources(run: Run) -> list[str]:
     return [s for s in run.sources if s not in run.reads or not settled(run, s)]
+
+
+def should_close(run: Run, result: str) -> bool:
+    """The model repeated a call the app had already stopped, and no source is left open."""
+    return run.checks.close_when_done and not run.finished and result.startswith("STOP:") and not open_sources(run)
 
 
 def tool_read_source(run: Run, args: dict) -> str:
@@ -715,6 +721,14 @@ def run_agent(
                 continue
             for tc in calls:
                 result = _run_tool(run, tc.function.name, tc.function.arguments, tc.id)
+                if should_close(run, result):
+                    # Rosa's v4.2 trace: shot_5 was set aside at the 3rd identical refusal, every source was done,
+                    # and the model still sent the same call 9 more times (16 of 31 tool calls refused, 315 s).
+                    # Nothing is left for the model to decide, so the app finishes the statement.
+                    run.finished = True
+                    run.note = "closed by the app: every source was settled and the model kept repeating a stopped call"
+                    agent_span.set_attribute("comprova.closed_by_app", run.note)
+                    result += "\nThe statement is closed."
                 if checks.done_means_done and not run.finished and tc.function.name != "finish" and not open_sources(run):
                     result += "\nEvery source is done. Call finish now."
                 emit("tool", name=tc.function.name, args=tc.function.arguments, result=result)

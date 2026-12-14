@@ -301,6 +301,29 @@ class V41Fixes(unittest.TestCase):
         self.assertIn("nothing to add", agent.settled(run, "shot_4"))
 
 
+class V43Fixes(unittest.TestCase):
+    def test_app_closes_when_every_source_is_settled_and_the_model_repeats(self):
+        run = make_run(texts={"shot_5": "Helen P. paid you | $140.00 | Dec3,2026at3:45PM"})
+        run.month = "2026-11"
+        call = '{"source_id": "shot_5", "amount": 140, "quote": "$140.00"}'
+        results = [agent._run_tool(run, "record_payment", call, "c") for _ in range(3)]
+        self.assertTrue(results[-1].startswith("STOP:"))
+        self.assertTrue(agent.should_close(run, results[-1]))
+
+    def test_does_not_close_while_a_source_is_open(self):
+        run = make_run(texts={"shot_5": "Helen P. paid you | $140.00 | Dec3,2026at3:45PM", "shot_6": "Pix recebido R$ 50,00"})
+        run.month = "2026-11"
+        run.reads.pop("shot_6", None)
+        call = '{"source_id": "shot_5", "amount": 140, "quote": "$140.00"}'
+        last = [agent._run_tool(run, "record_payment", call, "c") for _ in range(4)][-1]
+        self.assertTrue(last.startswith("STOP:"))
+        self.assertFalse(agent.should_close(run, last))
+
+    def test_naive_never_closes(self):
+        run = make_run(checks=agent.Checks.naive())
+        self.assertFalse(agent.should_close(run, "STOP: x"))
+
+
 class V42Fixes(unittest.TestCase):
     def test_set_aside_reason_is_not_nested(self):
         run = make_run(texts={"shot_5": "Helen P. paid you | $140.00 | Dec3,2026at3:45PM"})
