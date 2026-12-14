@@ -1,0 +1,31 @@
+Span b5b87d7e4d48633e
+━━━━━━━━━━━━━━━━━━━━━
+
+╭────────────────────────────┬─────────────────────────────────────────────────╮
+│ Span ID                    │ b5b87d7e4d48633e                                │
+│ Trace ID                   │ 25bd8970bc9547dc93c32abec421524d                │
+│ Parent                     │ 97692e79e2e95e5f                                │
+│ Op                         │ gen_ai.execute_tool                             │
+│ Description                │ execute_tool record_payment                     │
+│ Duration                   │ 0ms                                             │
+│ Project                    │ comprova                                        │
+│ Started                    │ 2026-12-14 21:34:27                             │
+│ Children                   │ 0                                               │
+│ comprova.duplicate_of      │ shot_3                                          │
+│ comprova.rejected_reason   │ already recorded from shot_3; one payment       │
+│                            │ counts once                                     │
+│ error.type                 │ Rejected                                        │
+│ gen_ai.agent.name          │ Comprova                                        │
+│ gen_ai.conversation.id     │ comprova-8b1fb03193fd                           │
+│ gen_ai.operation.name      │ execute_tool                                    │
+│ gen_ai.operation.type      │ tool                                            │
+│ gen_ai.tool.call.arguments │ {"source_id": "shot_4", "amount": 180.0,        │
+│                            │ "quote": "R$ 180,00", "date": "2026-11-10",     │
+│                            │ "payer": "Marta Souza (ficticia)"}              │
+│ gen_ai.tool.call.id        │ myOB3VMBBA9Zsl0tVm3nUTUMOYtgEATi                │
+│ gen_ai.tool.name           │ record_payment                                  │
+│ ...                        │ 10 more (use --json)                            │
+╰────────────────────────────┴─────────────────────────────────────────────────╯─── Ancestors ───
+
+gen_ai.invoke_agent — invoke_agent Comprova (97692e79e2e95e5f)
+

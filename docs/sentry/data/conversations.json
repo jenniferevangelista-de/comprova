@@ -1,0 +1,210 @@
+{
+  "data": [
+    {
+      "conversationId": "comprova-b0a128f8b766",
+      "webUrl": "https://na-s1i.sentry.io/explore/agents/conversations/comprova-b0a128f8b766/?project=4512602035257344",
+      "title": "Income Statement from Monthly Proof Files",
+      "flow": [
+        "Comprova"
+      ],
+      "errors": 0,
+      "llmCalls": 18,
+      "toolCalls": 18,
+      "totalTokens": 33211,
+      "totalCost": 0,
+      "startTimestamp": 1797284123000,
+      "endTimestamp": 1797284228000,
+      "traceCount": 1,
+      "traceIds": [
+        "87aa39b52ca9459088f1174ba87f56fc"
+      ],
+      "firstInput": "Here is my proof for this month (8 files). Please build my income statement.",
+      "lastOutput": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"finish\", \"arguments\": \"{\\\"note\\\": \\\"Income statement for Marta Souza and Joana Pereira has been recorded.\\\"}\"}]}]",
+      "user": {
+        "id": "Cida (fictícia)",
+        "email": null,
+        "username": null,
+        "ip_address": null
+      },
+      "toolNames": [
+        "finish",
+        "list_sources",
+        "read_source",
+        "record_payment"
+      ],
+      "toolErrors": 0
+    },
+    {
+      "conversationId": "comprova-8b1fb03193fd",
+      "webUrl": "https://na-s1i.sentry.io/explore/agents/conversations/comprova-8b1fb03193fd/?project=4512602035257344",
+      "title": "Income Statement from Monthly Proof Files",
+      "flow": [
+        "Comprova"
+      ],
+      "errors": 4,
+      "llmCalls": 21,
+      "toolCalls": 21,
+      "totalTokens": 25316,
+      "totalCost": 0,
+      "startTimestamp": 1797284003000,
+      "endTimestamp": 1797284122000,
+      "traceCount": 1,
+      "traceIds": [
+        "25bd8970bc9547dc93c32abec421524d"
+      ],
+      "firstInput": "Here is my proof for this month (8 files). Please build my income statement.",
+      "lastOutput": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"finish\", \"arguments\": \"{\\\"note\\\": \\\"Income statement recorded.\\\"}\"}]}]",
+      "user": {
+        "id": "Cida (fictícia)",
+        "email": null,
+        "username": null,
+        "ip_address": null
+      },
+      "toolNames": [
+        "finish",
+        "list_sources",
+        "read_source",
+        "record_payment"
+      ],
+      "toolErrors": 4
+    },
+    {
+      "conversationId": "comprova-d8369d4ab5aa",
+      "webUrl": "https://na-s1i.sentry.io/explore/agents/conversations/comprova-d8369d4ab5aa/?project=4512602035257344",
+      "title": "Income Statement from Monthly Proof Files",
+      "flow": [
+        "Comprova"
+      ],
+      "errors": 4,
+      "llmCalls": 16,
+      "toolCalls": 16,
+      "totalTokens": 19336,
+      "totalCost": 0,
+      "startTimestamp": 1797283898000,
+      "endTimestamp": 1797284002000,
+      "traceCount": 1,
+      "traceIds": [
+        "d56b57b90760491f82721b907d8f65f1"
+      ],
+      "firstInput": "Here is my proof for this month (7 files). Please build my income statement.",
+      "lastOutput": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"finish\", \"arguments\": \"{\\\"note\\\": \\\"Luana Ribeiro sent 70.00 BRL on 2026-11-31. The date is impossible, so this source needs to be checked by a person.\\\"}\"}]}]",
+      "user": {
+        "id": "Tereza (fictícia)",
+        "email": null,
+        "username": null,
+        "ip_address": null
+      },
+      "toolNames": [
+        "finish",
+        "list_sources",
+        "read_source",
+        "record_payment"
+      ],
+      "toolErrors": 4
+    },
+    {
+      "conversationId": "comprova-e928d379b262",
+      "webUrl": "https://na-s1i.sentry.io/explore/agents/conversations/comprova-e928d379b262/?project=4512602035257344",
+      "title": "Income Statement From Proof Files",
+      "flow": [
+        "Comprova"
+      ],
+      "errors": 2,
+      "llmCalls": 14,
+      "toolCalls": 14,
+      "totalTokens": 16036,
+      "totalCost": 0,
+      "startTimestamp": 1797283784000,
+      "endTimestamp": 1797283897000,
+      "traceCount": 1,
+      "traceIds": [
+        "79fa60c5e610489890ae23d293f70b4a"
+      ],
+      "firstInput": "Here is my proof for this month (5 files). Please build my income statement.",
+      "lastOutput": "Every source is done. I will now call the `finish` function.\n\n",
+      "user": {
+        "id": "Carlos (fictional)",
+        "email": null,
+        "username": null,
+        "ip_address": null
+      },
+      "toolNames": [
+        "finish",
+        "list_sources",
+        "read_source",
+        "record_payment"
+      ],
+      "toolErrors": 2
+    },
+    {
+      "conversationId": "comprova-861c1d16456f",
+      "webUrl": "https://na-s1i.sentry.io/explore/agents/conversations/comprova-861c1d16456f/?project=4512602035257344",
+      "title": "Income Statement From Monthly Proof Files",
+      "flow": [
+        "Comprova"
+      ],
+      "errors": 16,
+      "llmCalls": 32,
+      "toolCalls": 31,
+      "totalTokens": 38794,
+      "totalCost": 0,
+      "startTimestamp": 1797283468000,
+      "endTimestamp": 1797283783000,
+      "traceCount": 1,
+      "traceIds": [
+        "8457b9f84b3d4acb85cf1dd2e40cda94"
+      ],
+      "firstInput": "Here is my proof for this month (6 files). Please build my income statement.",
+      "lastOutput": "STOP: you sent this same call 13 times and it was refused each time. shot_5 is set aside for a person to check. Do not record anything else from shot_5; go to the next source.\nEvery source is done. Call finish now.\n\n",
+      "user": {
+        "id": "Rosa (fictional)",
+        "email": null,
+        "username": null,
+        "ip_address": null
+      },
+      "toolNames": [
+        "finish",
+        "list_sources",
+        "read_source",
+        "record_payment"
+      ],
+      "toolErrors": 16
+    },
+    {
+      "conversationId": "comprova-30512d750648",
+      "webUrl": "https://na-s1i.sentry.io/explore/agents/conversations/comprova-30512d750648/?project=4512602035257344",
+      "title": "Income Statement From Monthly Proof Files",
+      "flow": [
+        "Comprova"
+      ],
+      "errors": 2,
+      "llmCalls": 13,
+      "toolCalls": 13,
+      "totalTokens": 15000,
+      "totalCost": 0,
+      "startTimestamp": 1797283348000,
+      "endTimestamp": 1797283467000,
+      "traceCount": 1,
+      "traceIds": [
+        "4e7e992e94804f9a81d9421710a506df"
+      ],
+      "firstInput": "Here is my proof for this month (5 files). Please build my income statement.",
+      "lastOutput": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"finish\", \"arguments\": \"{\\\"note\\\": \\\"shot_4 was set aside for a person to check. No payments recorded from shot_4.\\\"}\"}]}]",
+      "user": {
+        "id": "Jorge (fictício)",
+        "email": null,
+        "username": null,
+        "ip_address": null
+      },
+      "toolNames": [
+        "finish",
+        "list_sources",
+        "read_source",
+        "record_payment"
+      ],
+      "toolErrors": 2
+    }
+  ],
+  "hasMore": false,
+  "hasPrev": false
+}

@@ -1,0 +1,51 @@
+<!doctype html><meta charset=utf-8><style>
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.45 Inter, sans-serif; color: #2b2233; background: #f4f2f7; padding: 28px; width: 1180px; }
+.card { background: #fff; border: 1px solid #ddd6e6; border-radius: 10px; padding: 22px 24px; }
+h1 { font: 600 22px/1.25 "Inter Display", Inter, sans-serif; color: #1f1633; }
+.sub { color: #6b5f7a; margin: 4px 0 16px; font-size: 14px; }
+.src { font: 12px/1.4 "JetBrains Mono", monospace; color: #6b5f7a; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: #6b5f7a; padding: 6px 8px; border-bottom: 1px solid #ddd6e6; }
+td { padding: 7px 8px; border-bottom: 1px solid #efeaf4; vertical-align: top; }
+td.mono, .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+td.num { text-align: right; white-space: nowrap; }
+tr.bad td { background: #fdecec; }
+tr.rej td { background: #fff6e5; }
+.tag { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ok { background: #e3f4ea; color: #1d6b3f; } .err { background: #fbe3e3; color: #a12a2a; } .warn { background: #fff0d1; color: #8a5a00; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.total { margin-top: 12px; font-size: 16px; font-weight: 600; }
+.total.bad { color: #a12a2a; } .total.good { color: #1d6b3f; }
+pre { font: 12.5px/1.38 "JetBrains Mono", monospace; background: #1f1633; color: #ece6f5; padding: 18px; border-radius: 8px; white-space: pre; }
+pre b { color: #ffcf6e; font-weight: 600; }
+</style><div class=card><h1>One refused call, exactly as Sentry stores it</h1><p class=sub>v0.4.2 tried to record Cida's 10 Nov Pix a second time (the same screenshot sent twice). The span keeps the arguments and the reason.</p><pre>Span b5b87d7e4d48633e
+━━━━━━━━━━━━━━━━━━━━━
+
+╭────────────────────────────┬─────────────────────────────────────────────────╮
+│ Span ID                    │ b5b87d7e4d48633e                                │
+│ Trace ID                   │ 25bd8970bc9547dc93c32abec421524d                │
+│ Parent                     │ 97692e79e2e95e5f                                │
+│ Op                         │ gen_ai.execute_tool                             │
+│ Description                │ execute_tool record_payment                     │
+│ Duration                   │ 0ms                                             │
+│ Project                    │ comprova                                        │
+│ Started                    │ 2026-12-14 21:34:27                             │
+│ Children                   │ 0                                               │
+<b>│ comprova.duplicate_of      │ shot_3                                          │</b>
+<b>│ comprova.rejected_reason   │ already recorded from shot_3; one payment       │</b>
+<b>│                            │ counts once                                     │</b>
+<b>│ error.type                 │ Rejected                                        │</b>
+│ gen_ai.agent.name          │ Comprova                                        │
+│ gen_ai.conversation.id     │ comprova-8b1fb03193fd                           │
+│ gen_ai.operation.name      │ execute_tool                                    │
+│ gen_ai.operation.type      │ tool                                            │
+<b>│ gen_ai.tool.call.arguments │ {&quot;source_id&quot;: &quot;shot_4&quot;, &quot;amount&quot;: 180.0,        │</b>
+│                            │ &quot;quote&quot;: &quot;R$ 180,00&quot;, &quot;date&quot;: &quot;2026-11-10&quot;,     │
+│                            │ &quot;payer&quot;: &quot;Marta Souza (ficticia)&quot;}              │
+│ gen_ai.tool.call.id        │ myOB3VMBBA9Zsl0tVm3nUTUMOYtgEATi                │
+│ gen_ai.tool.name           │ record_payment                                  │
+│ ...                        │ 10 more (use --json)                            │
+╰────────────────────────────┴─────────────────────────────────────────────────╯─── Ancestors ───
+
+gen_ai.invoke_agent — invoke_agent Comprova (97692e79e2e95e5f)</pre></div>

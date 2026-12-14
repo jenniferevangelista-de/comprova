@@ -1,0 +1,437 @@
+{
+  "conversationId": "comprova-b0a128f8b766",
+  "org": "na-s1i",
+  "title": "Income Statement from Monthly Proof Files",
+  "turns": [
+    {
+      "turn": 1,
+      "spanId": "adeaa86d31aa182f",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284123.739705,
+      "ended": 1797284125.23617,
+      "durationMs": 1496,
+      "userContent": "Here is my proof for this month (8 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "list_sources",
+          "spanId": "822573beed09456b",
+          "timestamp": 1797284125.236356,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 635,
+      "status": "ok"
+    },
+    {
+      "turn": 2,
+      "spanId": "a2bf5bdb799eb268",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284125.236578,
+      "ended": 1797284129.581215,
+      "durationMs": 4345,
+      "userContent": "Here is my proof for this month (8 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "a6d0ea44c06de964",
+          "timestamp": 1797284129.581342,
+          "durationMs": 4806,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 950,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "spanId": "bb4bdc3f0cd9b9a4",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284134.387364,
+      "ended": 1797284140.586027,
+      "durationMs": 6199,
+      "userContent": "Here is my proof for this month (8 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "83f86e29f6b58119",
+          "timestamp": 1797284140.58619,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1070,
+      "status": "ok"
+    },
+    {
+      "turn": 4,
+      "spanId": "8a97922cefa14848",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284140.586422,
+      "ended": 1797284143.169003,
+      "durationMs": 2583,
+      "userContent": "Here is my proof for this month (8 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "8b6a53332ffd6e88",
+          "timestamp": 1797284143.169802,
+          "durationMs": 3761,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1129,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "spanId": "90c527c38b764efc",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284146.930788,
+      "ended": 1797284153.396096,
+      "durationMs": 6465,
+      "userContent": "Here is my proof for this month (8 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "982af936a8fcadac",
+          "timestamp": 1797284153.396222,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1240,
+      "status": "ok"
+    },
+    {
+      "turn": 6,
+      "spanId": "b0a91b7972825090",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284153.396425,
+      "ended": 1797284156.049012,
+      "durationMs": 2653,
+      "userContent": "Here is my proof for this month (8 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "b65fb6ad334987b3",
+          "timestamp": 1797284156.04914,
+          "durationMs": 625,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1299,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "spanId": "a8f33d729e351bde",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284156.674962,
+      "ended": 1797284164.762847,
+      "durationMs": 8088,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "9c17e311df7d392d",
+          "timestamp": 1797284164.76307,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1514,
+      "status": "ok"
+    },
+    {
+      "turn": 8,
+      "spanId": "a66e967df6c593d1",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284164.763511,
+      "ended": 1797284167.49884,
+      "durationMs": 2735,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "b3fc9a13e6caf687",
+          "timestamp": 1797284167.499043,
+          "durationMs": 405,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1573,
+      "status": "ok"
+    },
+    {
+      "turn": 9,
+      "spanId": "b7f0c0e9c9d96ee7",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284167.904478,
+      "ended": 1797284175.895045,
+      "durationMs": 7991,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "a78642ae49e037d1",
+          "timestamp": 1797284175.895173,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1788,
+      "status": "ok"
+    },
+    {
+      "turn": 10,
+      "spanId": "8b04d19e17b049ac",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284175.895391,
+      "ended": 1797284178.667493,
+      "durationMs": 2772,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "bcbd5a9d57ff41d9",
+          "timestamp": 1797284178.667601,
+          "durationMs": 418,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1847,
+      "status": "ok"
+    },
+    {
+      "turn": 11,
+      "spanId": "8ce79771d93b3f95",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284179.086349,
+      "ended": 1797284187.592082,
+      "durationMs": 8506,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "b41ec520920dd7f7",
+          "timestamp": 1797284187.592211,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2062,
+      "status": "ok"
+    },
+    {
+      "turn": 12,
+      "spanId": "abea73f384db5c17",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284187.592431,
+      "ended": 1797284190.509632,
+      "durationMs": 2917,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "bd2f3ebb4105bce0",
+          "timestamp": 1797284190.509752,
+          "durationMs": 367,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2121,
+      "status": "ok"
+    },
+    {
+      "turn": 13,
+      "spanId": "920918a0b0d1a7ff",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284190.87697,
+      "ended": 1797284200.359875,
+      "durationMs": 9483,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "ac8a778daafecdc5",
+          "timestamp": 1797284200.360041,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2355,
+      "status": "ok"
+    },
+    {
+      "turn": 14,
+      "spanId": "b5d1c5299939089e",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284200.360255,
+      "ended": 1797284203.124598,
+      "durationMs": 2764,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "936d081d3a2735c3",
+          "timestamp": 1797284203.1247,
+          "durationMs": 314,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2414,
+      "status": "ok"
+    },
+    {
+      "turn": 15,
+      "spanId": "aa735dabe1d7d4e2",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284203.438794,
+      "ended": 1797284211.278292,
+      "durationMs": 7839,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "94fc473203fce198",
+          "timestamp": 1797284211.278418,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2634,
+      "status": "ok"
+    },
+    {
+      "turn": 16,
+      "spanId": "810181868aa110cd",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284211.278622,
+      "ended": 1797284214.489739,
+      "durationMs": 3211,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "a735163c0d367069",
+          "timestamp": 1797284214.489858,
+          "durationMs": 364,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2694,
+      "status": "ok"
+    },
+    {
+      "turn": 17,
+      "spanId": "8066b9cdbe4feaad",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284214.854478,
+      "ended": 1797284223.99266,
+      "durationMs": 9138,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "8238a9a3f83ae161",
+          "timestamp": 1797284223.992822,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2908,
+      "status": "ok"
+    },
+    {
+      "turn": 18,
+      "spanId": "8b03cbfa339e69fa",
+      "traceId": "87aa39b52ca9459088f1174ba87f56fc",
+      "started": 1797284223.993104,
+      "ended": 1797284228.830764,
+      "durationMs": 4838,
+      "userContent": null,
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "finish",
+          "spanId": "bc05b8a8df06a6f8",
+          "timestamp": 1797284228.830939,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 2978,
+      "status": "ok"
+    }
+  ],
+  "errors": 0,
+  "llmCalls": 18,
+  "toolCalls": 18,
+  "toolErrors": 0,
+  "totalCost": 0,
+  "totalTokens": 33211,
+  "traceIds": [
+    "87aa39b52ca9459088f1174ba87f56fc"
+  ],
+  "spanCount": 37,
+  "projects": [
+    "comprova"
+  ],
+  "startTimestamp": 1797284123.739542,
+  "endTimestamp": 1797284228.831038,
+  "truncated": false
+}

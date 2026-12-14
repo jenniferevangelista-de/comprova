@@ -1,0 +1,61 @@
+<!doctype html><meta charset=utf-8><style>
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.45 Inter, sans-serif; color: #2b2233; background: #f4f2f7; padding: 28px; width: 1180px; }
+.card { background: #fff; border: 1px solid #ddd6e6; border-radius: 10px; padding: 22px 24px; }
+h1 { font: 600 22px/1.25 "Inter Display", Inter, sans-serif; color: #1f1633; }
+.sub { color: #6b5f7a; margin: 4px 0 16px; font-size: 14px; }
+.src { font: 12px/1.4 "JetBrains Mono", monospace; color: #6b5f7a; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: #6b5f7a; padding: 6px 8px; border-bottom: 1px solid #ddd6e6; }
+td { padding: 7px 8px; border-bottom: 1px solid #efeaf4; vertical-align: top; }
+td.mono, .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+td.num { text-align: right; white-space: nowrap; }
+tr.bad td { background: #fdecec; }
+tr.rej td { background: #fff6e5; }
+.tag { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ok { background: #e3f4ea; color: #1d6b3f; } .err { background: #fbe3e3; color: #a12a2a; } .warn { background: #fff0d1; color: #8a5a00; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.total { margin-top: 12px; font-size: 16px; font-weight: 600; }
+.total.bad { color: #a12a2a; } .total.good { color: #1d6b3f; }
+pre { font: 12.5px/1.38 "JetBrains Mono", monospace; background: #1f1633; color: #ece6f5; padding: 18px; border-radius: 8px; white-space: pre; }
+pre b { color: #ffcf6e; font-weight: 600; }
+</style><div class=card><h1>A month the agent had never seen: a December receipt in a November statement</h1><p class=sub>Jorge's files were made after the fixes. On the first run the date check flagged the 01/12 Pix and the agent set it aside for a person.</p><pre>Span 914c1e0c46d9392e
+━━━━━━━━━━━━━━━━━━━━━
+
+╭──────────────────────────────┬───────────────────────────────────────────────╮
+│ Span ID                      │ 914c1e0c46d9392e                              │
+│ Trace ID                     │ 4e7e992e94804f9a81d9421710a506df              │
+│ Parent                       │ 9ddfdb1bb7744eda                              │
+│ Op                           │ gen_ai.execute_tool                           │
+│ Description                  │ execute_tool read_source                      │
+│ Duration                     │ 360ms                                         │
+│ Project                      │ comprova                                      │
+│ Started                      │ 2026-12-14 21:24:15                           │
+│ Children                     │ 0                                             │
+│ gen_ai.tool.call.result.size │ 505                                           │
+<b>│ comprova.flagged             │ dated 01/12/2026, outside the statement month │</b>
+<b>│                              │  2026-11                                      │</b>
+│ comprova.source_kind         │ screenshot                                    │
+│ gen_ai.agent.name            │ Comprova                                      │
+│ gen_ai.conversation.id       │ comprova-30512d750648                         │
+│ gen_ai.operation.name        │ execute_tool                                  │
+│ gen_ai.operation.type        │ tool                                          │
+│ gen_ai.tool.call.arguments   │ {&quot;source_id&quot;: &quot;shot_4&quot;}                       │
+│ gen_ai.tool.call.id          │ mJIzxCZ8zeXqT7eK7cYUQbFpQtzTM8tp              │
+│ gen_ai.tool.call.result      │ BancoExemplo Pix recebido Valor R$ 600,00     │
+<b>│                              │ Dataehora 01/12/2026 18:30 Quempagou Helena   │</b>
+│                              │ Costa (ficticia) CPF***.903.114-** ID da      │
+│                              │ transacao E00000000202612011830EXEMPL024      │
+│                              │ Instituicao:Banco Exemplo S.A.(ficticio)      │
+│                              │ EXEMPLO/SAMPLE-dadosficticios [amounts the    │
+│                              │ app found in this text: 600.00, 1.00, 12.00,  │
+│                              │ 2026.00, 18.00, 30.00, 903114.00,             │
+│                              │ 202612011830.00, 24.00] [app check: dated     │
+<b>│                              │ 01/12/2026, outside the statement month       │</b>
+<b>│                              │ 2026-11. shot_4 is set aside for a person to  │</b>
+│                              │ check; do not record it, go to the next       │
+│                              │ source]                                       │
+│ ...                          │ 11 more (use --json)                          │
+╰──────────────────────────────┴───────────────────────────────────────────────╯─── Ancestors ───
+
+gen_ai.invoke_agent — invoke_agent Comprova (9ddfdb1bb7744eda)</pre></div>

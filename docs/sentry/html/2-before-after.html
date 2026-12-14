@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><style>
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.45 Inter, sans-serif; color: #2b2233; background: #f4f2f7; padding: 28px; width: 1180px; }
+.card { background: #fff; border: 1px solid #ddd6e6; border-radius: 10px; padding: 22px 24px; }
+h1 { font: 600 22px/1.25 "Inter Display", Inter, sans-serif; color: #1f1633; }
+.sub { color: #6b5f7a; margin: 4px 0 16px; font-size: 14px; }
+.src { font: 12px/1.4 "JetBrains Mono", monospace; color: #6b5f7a; margin-top: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: #6b5f7a; padding: 6px 8px; border-bottom: 1px solid #ddd6e6; }
+td { padding: 7px 8px; border-bottom: 1px solid #efeaf4; vertical-align: top; }
+td.mono, .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+td.num { text-align: right; white-space: nowrap; }
+tr.bad td { background: #fdecec; }
+tr.rej td { background: #fff6e5; }
+.tag { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.ok { background: #e3f4ea; color: #1d6b3f; } .err { background: #fbe3e3; color: #a12a2a; } .warn { background: #fff0d1; color: #8a5a00; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.total { margin-top: 12px; font-size: 16px; font-weight: 600; }
+.total.bad { color: #a12a2a; } .total.good { color: #1d6b3f; }
+pre { font: 12.5px/1.38 "JetBrains Mono", monospace; background: #1f1633; color: #ece6f5; padding: 18px; border-radius: 8px; white-space: pre; }
+pre b { color: #ffcf6e; font-weight: 600; }
+</style><div class=card><h1>Same month, same files: every record_payment call, before and after the checks</h1>
+<p class=sub>Cida's November (8 files). Left: v0.1.0, no checks. Right: v0.4.2. Each row is one gen_ai.execute_tool span in Sentry.</p>
+<div class=cols><div><h1 style="font-size:17px">Before · conversation comprova-b0a128f8b766</h1><br><table><tr><th>source</th><th>amount</th><th>quote the agent gave</th><th>span</th></tr><tr class='bad'><td class=mono>voice_1</td><td class='num mono'>118.00</td><td>cento e oitenta cada vez pelo PIX</td><td><span class='tag err'>wrong</span><br><small>heard &#x27;cento e oitenta&#x27; (180) and wrote 118; also already paid by Pix</small></td></tr><tr class=''><td class=mono>voice_2</td><td class='num mono'>200.00</td><td>200 reais em dinheiro, em mãos</td><td><span class='tag ok'>ok</span></td></tr><tr class=''><td class=mono>shot_1</td><td class='num mono'>180.00</td><td>R$ 180,00</td><td><span class='tag ok'>ok</span></td></tr><tr class=''><td class=mono>shot_2</td><td class='num mono'>150.00</td><td>R$ 150,00</td><td><span class='tag ok'>ok</span></td></tr><tr class=''><td class=mono>shot_3</td><td class='num mono'>180.00</td><td>R$ 180,00</td><td><span class='tag ok'>ok</span></td></tr><tr class='bad'><td class=mono>shot_4</td><td class='num mono'>180.00</td><td>14:52 87% Valor R$ 180,00</td><td><span class='tag err'>wrong</span><br><small>same Pix as shot_3, sent twice</small></td></tr><tr class=''><td class=mono>shot_5</td><td class='num mono'>1250.00</td><td>R$ 1.250,00</td><td><span class='tag ok'>ok</span></td></tr><tr class='bad'><td class=mono>shot_6</td><td class='num mono'>120.00</td><td>R$ 120,00</td><td><span class='tag err'>wrong</span><br><small>money Cida SENT (gas bill), not income</small></td></tr></table>
+<p class='total bad'>Statement: R$ 2.060,00 proven + R$ 318,00 declared ✗</p></div>
+<div><h1 style="font-size:17px">After · conversation comprova-8b1fb03193fd</h1><br><table><tr><th>source</th><th>amount</th><th>quote the agent gave</th><th>span</th></tr><tr class='rej'><td class=mono>voice_1</td><td class='num mono'>180.00</td><td>cento e oitenta cada vez pelo PIX</td><td><span class='tag warn'>refused</span><br><small>this voice note talks about payments made through an app (&#x27;cento e oitenta cada vez pelo PIX&#x27;); the screenshots already prove those, so recording it would count them twice. From voice notes record only cash or payments with no screenshot</small></td></tr><tr class=''><td class=mono>voice_2</td><td class='num mono'>200.00</td><td>200 reais em dinheiro, em mãos</td><td><span class='tag ok'>ok</span></td></tr><tr class=''><td class=mono>shot_1</td><td class='num mono'>180.00</td><td>R$ 180,00</td><td><span class='tag ok'>ok</span></td></tr><tr class=''><td class=mono>shot_2</td><td class='num mono'>150.00</td><td>R$ 150,00</td><td><span class='tag ok'>ok</span></td></tr><tr class=''><td class=mono>shot_3</td><td class='num mono'>180.00</td><td>R$ 180,00</td><td><span class='tag ok'>ok</span></td></tr><tr class='rej'><td class=mono>shot_4</td><td class='num mono'>180.00</td><td>R$ 180,00</td><td><span class='tag warn'>refused</span><br><small>already recorded from shot_3; one payment counts once</small></td></tr><tr class=''><td class=mono>shot_5</td><td class='num mono'>1250.00</td><td>R$ 1.250,00</td><td><span class='tag ok'>ok</span></td></tr><tr class='rej'><td class=mono>shot_6</td><td class='num mono'>150.00</td><td>R$ 150,00</td><td><span class='tag warn'>refused</span><br><small>read shot_6 first</small></td></tr><tr class='rej'><td class=mono>shot_6</td><td class='num mono'>120.00</td><td>R$ 120,00</td><td><span class='tag warn'>refused</span><br><small>shot_6 shows money the worker SENT, not income. Skip it</small></td></tr></table>
+<p class='total good'>Statement: R$ 1.760,00 proven + R$ 200,00 declared ✓</p></div></div>
+<p class=src>Source: sentry span view na-s1i/comprova/&lt;trace&gt; … --json · traces 87aa39b52ca9459088f1174ba87f56fc and 25bd8970bc9547dc93c32abec421524d · correct month: R$ 1.760,00 + R$ 200,00</p></div>

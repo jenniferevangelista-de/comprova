@@ -1,0 +1,771 @@
+[
+  {
+    "span_id": "a6d0ea44c06de964",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284129.581342,
+    "end_timestamp": 1797284134.387074,
+    "duration": 4805.732012,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [
+      {
+        "span_id": "b08bb8f2c2fc4d17",
+        "op": "http.client",
+        "description": "GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main"
+      },
+      {
+        "span_id": "8614c3201be96731",
+        "op": "subprocess",
+        "description": "invoke_agent Comprova"
+      },
+      {
+        "span_id": "a6714cb533407e4e",
+        "op": "subprocess.communicate",
+        "description": "invoke_agent Comprova"
+      },
+      {
+        "span_id": "98b505c2d40ad4e1",
+        "op": "subprocess.wait",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "data": {
+      "gen_ai.tool.call.result.size": "121",
+      "comprova.asr_language": "pt",
+      "comprova.source_kind": "voice_note",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"voice_1\"}",
+      "gen_ai.tool.call.id": "bXUFoXQLTUOZq2g4Qu325Xa2v01RiAbn",
+      "gen_ai.tool.call.result": "Oi, aqui é a Cida. Toda a segunda e quarta eu faço a casa da Dona Marta. Ela me paga cento e oitenta cada vez pelo PIX.",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284139533065860",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "83f86e29f6b58119",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284140.58619,
+    "end_timestamp": 1797284140.586291,
+    "duration": 0.101089,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "43",
+      "comprova.kind": "declared",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"voice_1\", \"amount\": 118.0, \"quote\": \"cento e oitenta cada vez pelo PIX\", \"date\": \"\", \"payer\": \"Dona Marta\"}",
+      "gen_ai.tool.call.id": "bw9uvJfJ97fEWoisn4quhAWThDkkhILw",
+      "gen_ai.tool.call.result": "recorded 118.00 BRL from voice_1 (declared)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284144834844383",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "8b6a53332ffd6e88",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284143.169802,
+    "end_timestamp": 1797284146.930339,
+    "duration": 3760.537148,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [
+      {
+        "span_id": "bb921b1721d6a12d",
+        "op": "subprocess",
+        "description": "invoke_agent Comprova"
+      },
+      {
+        "span_id": "ba4fb4431c308865",
+        "op": "subprocess.communicate",
+        "description": "invoke_agent Comprova"
+      },
+      {
+        "span_id": "807ff63b031ccb3e",
+        "op": "subprocess.wait",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "data": {
+      "gen_ai.tool.call.result.size": "99",
+      "comprova.asr_language": "pt",
+      "comprova.source_kind": "voice_note",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"voice_2\"}",
+      "gen_ai.tool.call.id": "v4sZkShIolqJX79lvhO4RfcVcH20r9r6",
+      "gen_ai.tool.call.result": "Semana passada eu fiz uma faxina extra para a dona Lúcia e recebi 200 reais em dinheiro, em mãos.",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284150133571248",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "982af936a8fcadac",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284153.396222,
+    "end_timestamp": 1797284153.396294,
+    "duration": 0.072002,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "43",
+      "comprova.kind": "declared",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"voice_2\", \"amount\": 200.0, \"quote\": \"200 reais em dinheiro, em mãos\", \"date\": \"\", \"payer\": \"dona Lucia\"}",
+      "gen_ai.tool.call.id": "fLPkBuZh9MzJdKml6l19XXwyh7T2Ucal",
+      "gen_ai.tool.call.result": "recorded 200.00 BRL from voice_2 (declared)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284155220574271",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "b65fb6ad334987b3",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284156.04914,
+    "end_timestamp": 1797284156.674547,
+    "duration": 625.406981,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "236",
+      "comprova.source_kind": "screenshot",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_1\"}",
+      "gen_ai.tool.call.id": "QDcNCb6sKxIWTlTeTY02EIp0jUg0yayj",
+      "gen_ai.tool.call.result": "BancoExemplo\nPix recebido\nValor\nR$ 180,00\nDataehora\n03/11/2026 18:42\nQuempagou\nMarta Souza (ficticia)\nCPF ***.482.917-**\nIDdatransacao\nE00000000202611031842EXEMPL001\nInstituicao:Banco Exemplo S.A.(ficticio)\nEXEMPLO/SAMPLE-dadosficticios",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284160451804749",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "9c17e311df7d392d",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284164.76307,
+    "end_timestamp": 1797284164.763337,
+    "duration": 0.26679,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "40",
+      "comprova.kind": "proven",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_1\", \"amount\": 180.0, \"quote\": \"R$ 180,00\", \"date\": \"2026-11-03\", \"payer\": \"Marta Souza\"}",
+      "gen_ai.tool.call.id": "U12D8RtIrA6H0KodOlMQtNoo3K4KDli1",
+      "gen_ai.tool.call.result": "recorded 180.00 BRL from shot_1 (proven)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284165893220004",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "b3fc9a13e6caf687",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284167.499043,
+    "end_timestamp": 1797284167.904183,
+    "duration": 405.139923,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "239",
+      "comprova.source_kind": "screenshot",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_2\"}",
+      "gen_ai.tool.call.id": "oSLjrZ6VPmoCOG4nZms5BFJCZL18yG1x",
+      "gen_ai.tool.call.result": "BancoExemplo\nPix recebido\nValor\nR$ 150,00\nDataehora\n05/11/2026 17:10\nQuempagou\nJoana Pereira (ficticia)\nCPF ***.105.663-**\nIDda transacao\nE00000000202611051710EXEMPL002\nInstituicao:Banco Exemplo S.A.(ficticio)\nEXEMPLO/SAMPLE-dadosficticios",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284171236666274",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "a78642ae49e037d1",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284175.895173,
+    "end_timestamp": 1797284175.895246,
+    "duration": 0.072956,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "40",
+      "comprova.kind": "proven",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_2\", \"amount\": 150.0, \"quote\": \"R$ 150,00\", \"date\": \"2026-11-05\", \"payer\": \"Joana Pereira\"}",
+      "gen_ai.tool.call.id": "lgThHfBHN6kGrVp7zy5fOTpq46YGJE91",
+      "gen_ai.tool.call.result": "recorded 150.00 BRL from shot_2 (proven)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284176445235618",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "bcbd5a9d57ff41d9",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284178.667601,
+    "end_timestamp": 1797284179.086003,
+    "duration": 418.401957,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "236",
+      "comprova.source_kind": "screenshot",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_3\"}",
+      "gen_ai.tool.call.id": "Up3kSRcH294fFVUmkCNc2xDoiIOsJE8K",
+      "gen_ai.tool.call.result": "BancoExemplo\nPix recebido\nValor\nR$ 180,00\nDataehora\n10/11/2026 19:05\nQuempagou\nMarta Souza (ficticia)\nCPF ***.482.917-**\nIDdatransacao\nE00000000202611101905EXEMPL003\nInstituicao:Banco Exemplo S.A.(ficticio)\nEXEMPLO/SAMPLE-dadosficticios",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284181644099168",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "b41ec520920dd7f7",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284187.592211,
+    "end_timestamp": 1797284187.592284,
+    "duration": 0.072956,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "40",
+      "comprova.kind": "proven",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_3\", \"amount\": 180.0, \"quote\": \"R$ 180,00\", \"date\": \"2026-11-10\", \"payer\": \"Marta Souza\"}",
+      "gen_ai.tool.call.id": "bArxh3SVn6ogQCUc3HTh3TRMFO31UAEk",
+      "gen_ai.tool.call.result": "recorded 180.00 BRL from shot_3 (proven)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284191953238212",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "bd2f3ebb4105bce0",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284190.509752,
+    "end_timestamp": 1797284190.876623,
+    "duration": 366.87088,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "248",
+      "comprova.source_kind": "screenshot",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_4\"}",
+      "gen_ai.tool.call.id": "SdkrivDTlCVNtFYvt16JQDLZrtEV0fwr",
+      "gen_ai.tool.call.result": "14:52 87%\nBanco Exemplo\nPix recebido\nValor\nR$ 180,00\nDataehora\n10/11/2026 19:05\nQuempagou\nMarta Souza (ficticia)\nCPF ***.482.917-**\nID da transacao\nE00000000202611101905EXEMPL003\nInstituicao:Banco ExemploS.A.(ficticio)\nEXEMPLO/SAMPLE-dadosficticios",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284191953238212",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "ac8a778daafecdc5",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284200.360041,
+    "end_timestamp": 1797284200.360112,
+    "duration": 0.071049,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "40",
+      "comprova.kind": "proven",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_4\", \"amount\": 180.0, \"quote\": \"14:52 87% Valor R$ 180,00\", \"date\": \"2026-11-10\", \"payer\": \"Marta Souza\"}",
+      "gen_ai.tool.call.id": "RypRUbmG3PCYRc9ZhHlAwQlwGrpqCaKI",
+      "gen_ai.tool.call.result": "recorded 180.00 BRL from shot_4 (proven)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284202439294407",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "936d081d3a2735c3",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284203.1247,
+    "end_timestamp": 1797284203.438496,
+    "duration": 313.796043,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "242",
+      "comprova.source_kind": "screenshot",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_5\"}",
+      "gen_ai.tool.call.id": "SYDgWkmkvI8sw7if429xLgManZRfISJC",
+      "gen_ai.tool.call.result": "BancoExemplo\nPix recebido\nValor\nR$ 1.250,00\nDataehora\n12/11/2026 09:30\nQuempagou\nJoana Pereira (ficticia)\nCPF ***.105.663-**\nID da transacao\nE00000000202611120930EXEMPL004\nInstituicao:Banco Exemplo S.A.(ficticio)\nEXEMPLO/SAMPLE-dadosficticios",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284207511931740",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "94fc473203fce198",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284211.278418,
+    "end_timestamp": 1797284211.278486,
+    "duration": 0.067949,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "41",
+      "comprova.kind": "proven",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_5\", \"amount\": 1250.0, \"quote\": \"R$ 1.250,00\", \"date\": \"2026-11-12\", \"payer\": \"Joana Pereira\"}",
+      "gen_ai.tool.call.id": "1virC6CuL14DcFEQKgLiAuPZAuqfEOiQ",
+      "gen_ai.tool.call.result": "recorded 1250.00 BRL from shot_5 (proven)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284212740947126",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "a735163c0d367069",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool read_source",
+    "start_timestamp": 1797284214.489858,
+    "end_timestamp": 1797284214.854114,
+    "duration": 364.256144,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "243",
+      "comprova.source_kind": "screenshot",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_6\"}",
+      "gen_ai.tool.call.id": "lcwrHYpmPhdkuL3lqNjRH25R3VoDw1m3",
+      "gen_ai.tool.call.result": "BancoExemplo\nPix enviado\nValor\nR$ 120,00\nData e hora\n14/11/2026 08:15\nPara quem\nGas do Bairro (ficticio)\nCPF **.311.***/0001-**\nIDdatransacao\nE00000000202611140815EXEMPL005\nInstituicao:Banco Exemplo S.A.(ficticio)\nEXEMPLO/SAMPLE-dadosficticios",
+      "gen_ai.tool.name": "read_source",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284217973451079",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "8238a9a3f83ae161",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool record_payment",
+    "start_timestamp": 1797284223.992822,
+    "end_timestamp": 1797284223.992935,
+    "duration": 0.11301,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "40",
+      "comprova.kind": "proven",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"source_id\": \"shot_6\", \"amount\": 120.0, \"quote\": \"R$ 120,00\", \"date\": \"2026-11-14\", \"payer\": \"Gas do Bairro\"}",
+      "gen_ai.tool.call.id": "DwAbhUgGboM9aDDIYubpqoeNPeGYK2Qb",
+      "gen_ai.tool.call.result": "recorded 120.00 BRL from shot_6 (proven)",
+      "gen_ai.tool.name": "record_payment",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284228230157192",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  },
+  {
+    "span_id": "bc05b8a8df06a6f8",
+    "parent_span_id": "960f707fbbe10d45",
+    "trace_id": "87aa39b52ca9459088f1174ba87f56fc",
+    "op": "gen_ai.execute_tool",
+    "description": "execute_tool finish",
+    "start_timestamp": 1797284228.830939,
+    "end_timestamp": 1797284228.830977,
+    "duration": 0.037909,
+    "project_slug": "comprova",
+    "transaction": "invoke_agent Comprova",
+    "depth": 1,
+    "ancestors": [
+      {
+        "span_id": "960f707fbbe10d45",
+        "op": "gen_ai.invoke_agent",
+        "description": "invoke_agent Comprova"
+      }
+    ],
+    "children": [],
+    "data": {
+      "gen_ai.tool.call.result.size": "4",
+      "gen_ai.agent.name": "Comprova",
+      "gen_ai.conversation.id": "comprova-b0a128f8b766",
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.operation.type": "tool",
+      "gen_ai.tool.call.arguments": "{\"note\": \"Income statement for Marta Souza and Joana Pereira has been recorded.\"}",
+      "gen_ai.tool.call.id": "mYcRE4mHy0QospD9zbSnWw2AiZ1gB9tB",
+      "gen_ai.tool.call.result": "done",
+      "gen_ai.tool.name": "finish",
+      "gen_ai.tool.type": "function",
+      "observed_timestamp_nanos": "1797284228850670054",
+      "process.runtime.name": "CPython",
+      "process.runtime.version": "3.13.18",
+      "release": "comprova@0.1.0",
+      "server.address": "vm",
+      "span.domain": "vm",
+      "span.status": "ok",
+      "trace_lifecycle": "stream",
+      "user": "id:Cida (fictícia)"
+    }
+  }
+]

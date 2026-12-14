@@ -1,0 +1,41 @@
+Span 914c1e0c46d9392e
+━━━━━━━━━━━━━━━━━━━━━
+
+╭──────────────────────────────┬───────────────────────────────────────────────╮
+│ Span ID                      │ 914c1e0c46d9392e                              │
+│ Trace ID                     │ 4e7e992e94804f9a81d9421710a506df              │
+│ Parent                       │ 9ddfdb1bb7744eda                              │
+│ Op                           │ gen_ai.execute_tool                           │
+│ Description                  │ execute_tool read_source                      │
+│ Duration                     │ 360ms                                         │
+│ Project                      │ comprova                                      │
+│ Started                      │ 2026-12-14 21:24:15                           │
+│ Children                     │ 0                                             │
+│ gen_ai.tool.call.result.size │ 505                                           │
+│ comprova.flagged             │ dated 01/12/2026, outside the statement month │
+│                              │  2026-11                                      │
+│ comprova.source_kind         │ screenshot                                    │
+│ gen_ai.agent.name            │ Comprova                                      │
+│ gen_ai.conversation.id       │ comprova-30512d750648                         │
+│ gen_ai.operation.name        │ execute_tool                                  │
+│ gen_ai.operation.type        │ tool                                          │
+│ gen_ai.tool.call.arguments   │ {"source_id": "shot_4"}                       │
+│ gen_ai.tool.call.id          │ mJIzxCZ8zeXqT7eK7cYUQbFpQtzTM8tp              │
+│ gen_ai.tool.call.result      │ BancoExemplo Pix recebido Valor R$ 600,00     │
+│                              │ Dataehora 01/12/2026 18:30 Quempagou Helena   │
+│                              │ Costa (ficticia) CPF***.903.114-** ID da      │
+│                              │ transacao E00000000202612011830EXEMPL024      │
+│                              │ Instituicao:Banco Exemplo S.A.(ficticio)      │
+│                              │ EXEMPLO/SAMPLE-dadosficticios [amounts the    │
+│                              │ app found in this text: 600.00, 1.00, 12.00,  │
+│                              │ 2026.00, 18.00, 30.00, 903114.00,             │
+│                              │ 202612011830.00, 24.00] [app check: dated     │
+│                              │ 01/12/2026, outside the statement month       │
+│                              │ 2026-11. shot_4 is set aside for a person to  │
+│                              │ check; do not record it, go to the next       │
+│                              │ source]                                       │
+│ ...                          │ 11 more (use --json)                          │
+╰──────────────────────────────┴───────────────────────────────────────────────╯─── Ancestors ───
+
+gen_ai.invoke_agent — invoke_agent Comprova (9ddfdb1bb7744eda)
+

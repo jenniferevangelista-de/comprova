@@ -1,0 +1,322 @@
+{
+  "conversationId": "comprova-30512d750648",
+  "org": "na-s1i",
+  "title": "Income Statement From Monthly Proof Files",
+  "turns": [
+    {
+      "turn": 1,
+      "spanId": "82496b4e7dfbb9c6",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283348.299984,
+      "ended": 1797283349.673903,
+      "durationMs": 1374,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "list_sources",
+          "spanId": "8cabf1dafdb7c92c",
+          "timestamp": 1797283349.674074,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 635,
+      "status": "ok"
+    },
+    {
+      "turn": 2,
+      "spanId": "bc65b149b97cfd3e",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283349.674266,
+      "ended": 1797283352.458124,
+      "durationMs": 2784,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "list_sources",
+          "spanId": "a3d1bfa3bc11a7f6",
+          "timestamp": 1797283352.458297,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 844,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "spanId": "b52c4ca86c0323be",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283352.458481,
+      "ended": 1797283356.561625,
+      "durationMs": 4103,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "bb07b4475792b6dd",
+          "timestamp": 1797283356.561805,
+          "durationMs": 4357,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1060,
+      "status": "ok"
+    },
+    {
+      "turn": 4,
+      "spanId": "9d66512a35b9f98f",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283360.919547,
+      "ended": 1797283367.814078,
+      "durationMs": 6895,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "b7badc6b500a06e2",
+          "timestamp": 1797283367.814198,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1215,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "spanId": "857ea3512e97dbbf",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283367.814579,
+      "ended": 1797283376.372885,
+      "durationMs": 8558,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "bddc0c7b3d43b108",
+          "timestamp": 1797283376.372998,
+          "durationMs": 599,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1116,
+      "status": "ok"
+    },
+    {
+      "turn": 6,
+      "spanId": "a345872c0ad35ef7",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283376.972311,
+      "ended": 1797283390.431594,
+      "durationMs": 13459,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "bbcfe1a787e4b0c7",
+          "timestamp": 1797283390.431711,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1210,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "spanId": "b92fa005a5eba717",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283390.43211,
+      "ended": 1797283399.101071,
+      "durationMs": 8669,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "ad7ac494e2e74545",
+          "timestamp": 1797283399.101198,
+          "durationMs": 392,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1180,
+      "status": "ok"
+    },
+    {
+      "turn": 8,
+      "spanId": "ade32497760a109a",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283399.493762,
+      "ended": 1797283415.21304,
+      "durationMs": 15719,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "97b6e161f6e084b4",
+          "timestamp": 1797283415.213192,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1397,
+      "status": "ok"
+    },
+    {
+      "turn": 9,
+      "spanId": "9714d57195b32f5f",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283415.21357,
+      "ended": 1797283424.027694,
+      "durationMs": 8814,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "a4b027bc9fabad82",
+          "timestamp": 1797283424.027825,
+          "durationMs": 388,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1219,
+      "status": "ok"
+    },
+    {
+      "turn": 10,
+      "spanId": "a7450db839a55cff",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283424.416448,
+      "ended": 1797283439.574131,
+      "durationMs": 15158,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "82f12644940afe39",
+          "timestamp": 1797283439.574244,
+          "durationMs": 0,
+          "status": "error"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1417,
+      "status": "ok"
+    },
+    {
+      "turn": 11,
+      "spanId": "9c1bec3aafc9be91",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283439.574543,
+      "ended": 1797283449.533489,
+      "durationMs": 9959,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "record_payment",
+          "spanId": "a8d3ceebb36c8dbc",
+          "timestamp": 1797283449.533701,
+          "durationMs": 0,
+          "status": "error"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1256,
+      "status": "ok"
+    },
+    {
+      "turn": 12,
+      "spanId": "8da175d568b9b3bb",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283449.533971,
+      "ended": 1797283455.340248,
+      "durationMs": 5806,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "read_source",
+          "spanId": "914c1e0c46d9392e",
+          "timestamp": 1797283455.340347,
+          "durationMs": 360,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1185,
+      "status": "ok"
+    },
+    {
+      "turn": 13,
+      "spanId": "9c273ddc63e2fb53",
+      "traceId": "4e7e992e94804f9a81d9421710a506df",
+      "started": 1797283455.70062,
+      "ended": 1797283467.49851,
+      "durationMs": 11798,
+      "userContent": "Here is my proof for this month (5 files). Please build my income statement.",
+      "assistantContent": null,
+      "toolCalls": [
+        {
+          "name": "finish",
+          "spanId": "a01aeb417d591c3d",
+          "timestamp": 1797283467.498646,
+          "durationMs": 0,
+          "status": "ok"
+        }
+      ],
+      "model": "qwen2.5-3b-instruct",
+      "agentName": "Comprova",
+      "totalTokens": 1266,
+      "status": "ok"
+    }
+  ],
+  "errors": 2,
+  "llmCalls": 13,
+  "toolCalls": 13,
+  "toolErrors": 2,
+  "totalCost": 0,
+  "totalTokens": 15000,
+  "traceIds": [
+    "4e7e992e94804f9a81d9421710a506df"
+  ],
+  "spanCount": 27,
+  "projects": [
+    "comprova"
+  ],
+  "startTimestamp": 1797283348.299811,
+  "endTimestamp": 1797283467.498828,
+  "truncated": false
+}
