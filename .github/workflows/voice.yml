@@ -1,0 +1,11 @@
+name: voice
+# Makes the narration for the demo video (edge-tts needs a WebSocket this sandbox's proxy can't carry).
+on: workflow_dispatch
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q edge-tts && python3 video/script.py
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: video/work, retention-days: 3 }
