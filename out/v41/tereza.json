@@ -1,0 +1,91 @@
+{
+  "folder": "samples/holdout/tereza",
+  "checks": {
+    "quote_must_match": true,
+    "no_duplicates": true,
+    "read_once": true,
+    "sent_is_not_income": true,
+    "voice_not_twice": true,
+    "stop_loops": true,
+    "short_memory": true,
+    "done_means_done": true,
+    "sane_dates": true
+  },
+  "seconds": 262.9,
+  "steps": 26,
+  "tokens_in": 30906,
+  "tokens_out": 1560,
+  "finished": true,
+  "totals": {
+    "BRL": {
+      "proven": 145.0,
+      "declared": 120.0
+    }
+  },
+  "payments": [
+    {
+      "source_id": "voice_1",
+      "amount": 120.0,
+      "currency": "BRL",
+      "date": "",
+      "payer": "Luana",
+      "quote": "recebi 120 reais em dinheiro.",
+      "kind": "declared",
+      "txn": ""
+    },
+    {
+      "source_id": "shot_3",
+      "amount": 85.0,
+      "currency": "BRL",
+      "date": "2026-11-09",
+      "payer": "Bruna Alves (ficticia)",
+      "quote": "R$ 85,00",
+      "kind": "proven",
+      "txn": "E00000000202611091105EXEMPL012"
+    },
+    {
+      "source_id": "shot_2",
+      "amount": 60.0,
+      "currency": "BRL",
+      "date": "",
+      "payer": "",
+      "quote": "R$ 60,00",
+      "kind": "proven",
+      "txn": "E00000000202611021520EXEMPL011"
+    }
+  ],
+  "rejected": [
+    {
+      "tool": "finish",
+      "args": {
+        "note": "voice_1 120.00 BRL (declared), shot_1 95.00 BRL (declared)"
+      },
+      "why": "not done yet: you have not read shot_2, shot_3, shot_4, shot_5, shot_6"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_4",
+        "amount": 85.0,
+        "quote": "Valor R$ 85,00",
+        "date": "2026-11-09",
+        "payer": "Bruna Alves (ficticia)"
+      },
+      "why": "already recorded from shot_3; one payment counts once"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_5",
+        "amount": 40.0,
+        "quote": "R$ 40,00"
+      },
+      "why": "shot_5 shows money the worker SENT, not income. Skip it"
+    }
+  ],
+  "set_aside": {
+    "shot_1": "dated 28/10/2026, outside the statement month 2026-11",
+    "shot_6": "impossible date on the screenshot: 31/11/2026 (that day does not exist)"
+  },
+  "traces": "traces/v41_tereza.jsonl"
+}

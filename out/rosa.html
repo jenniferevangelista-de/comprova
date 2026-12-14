@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Income statement</title>
+<style>
+body{font:15px/1.45 system-ui,sans-serif;max-width:980px;margin:32px auto;color:#1d2433;padding:0 16px}
+h1{margin:0 0 4px} .meta{color:#556} table{width:100%;border-collapse:collapse;margin-top:18px}
+td,th{border-bottom:1px solid #e3e6ee;padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;color:#667} .num{white-space:nowrap;font-weight:600}
+.q{font-family:ui-monospace,monospace;font-size:13px;color:#344} .src{font-size:12px;color:#778}
+tr.sec td{background:#f3f5fa;font-weight:700} .tot{margin-top:14px;font-size:16px}
+.how{background:#fffbe8;border:1px solid #f0e2a0;padding:10px 12px;border-radius:8px;margin-top:18px}
+.foot{color:#889;font-size:12px;margin-top:24px}
+</style>
+<h1>Income statement</h1>
+<div class="meta">Worker: <b>Rosa (fictional)</b> · Period: <b>Nov 2026</b> · Made on: 2026-12-14</div>
+<div class='tot'><b>USD</b> · With proof: <b>$520.00</b> · Declared (no proof): $120.00 · Total: $640.00</div>
+<table><tr><th>Date</th><th>Paid by</th><th>Amount</th><th>Proof (exact words)</th><th>File</th></tr>
+<tr class='sec'><td colspan='5'>With proof</td></tr><tr><td>2026-11-07</td><td>Helen P.</td><td class='num'>$140.00</td><td class='q'>“$140.00”</td><td class='src'>pay_2026-11-07.jpg</td></tr><tr><td>2026-11-14</td><td>Mark T.</td><td class='num'>$240.00</td><td class='q'>“$240.00”</td><td class='src'>pay_2026-11-14.jpg</td></tr><tr><td>2026-12-03</td><td>Helen P.</td><td class='num'>$140.00</td><td class='q'>“140.00”</td><td class='src'>pay_2026-12-03.jpg</td></tr><tr class='sec'><td colspan='5'>Declared (no proof)</td></tr><tr><td>—</td><td>Rosa</td><td class='num'>$120.00</td><td class='q'>“Last Sunday I cleaned an apartment for a neighbor, she paid me $120 in cash.”</td><td class='src'>voice_1_cash.wav</td></tr></table>
+<h3>Not counted</h3><ul><li><code>shot_1</code> — already recorded from shot_1; one payment counts once</li><li><code>shot_3</code> — already recorded from an identical screenshot; one payment counts once</li><li><code>shot_4</code> — shot_4 shows money the worker SENT, not income. Skip it</li></ul>
+
+<div class="how">How to read this: amounts "with proof" come from payment screenshots and quote the screenshot's exact text. "Declared" amounts come from the worker's own voice notes, for example cash, and are kept apart. The same payment sent twice counts once. Money the worker sent is not income.</div>
+<div class="foot">Made by Comprova with an open AI model, running on the device. Sample with fictional data.</div>
+</html>
