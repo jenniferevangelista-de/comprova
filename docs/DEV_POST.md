@@ -23,7 +23,7 @@ She sends what she already has: the receipts in her phone, plus a voice note (*"
 
 ## Demo
 
-🎥 VIDEO_LINK
+🎥 **Demo video (2 min, narrated):** https://github.com/jenniferevangelista-de/comprova/blob/main/docs/comprova-demo.mp4
 
 ## Code
 
@@ -38,7 +38,9 @@ Sentry Python SDK 3.x, with spans written by hand using the `gen_ai` conventions
 - `execute_tool <name>`: every tool call, with arguments and result. A refused `record_payment` is marked as an error, `error.type=Rejected`, and keeps the reason.
 - `set_conversation_id` per run, so each statement is one Conversation.
 
-SCREENSHOT: AI Agents dashboard (Overview / Tools)
+Six runs as Sentry's AI agent conversations record them (one conversation per statement):
+
+![Six agent conversations in Sentry: LLM calls, tool calls, tool errors, tokens and time per run](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/1-conversations.png)
 
 ## What the Traces Showed
 
@@ -69,8 +71,6 @@ Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole histor
 
 **v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two of them hit the 600 s client timeout and were retried. The run never reached `finish`. The guard worked; the agent was stuck.
 
-SCREENSHOT: trace waterfall with the repeated red `record_payment` spans
-
 ### 3. How I fixed it
 
 - **Refusals that help.** "Quote does not contain 118.00" became "…Amounts in this quote: 180.00." `read_source` now appends the amounts the app parsed from spoken numbers.
@@ -89,11 +89,36 @@ SCREENSHOT: trace waterfall with the repeated red `record_payment` spans
 
 Result: 21 steps, 24k input tokens, 154 seconds, and **R$ 1,760 proven + R$ 200 cash**, Cida's real month. A second v3 run also got it right (20 steps, 208 s).
 
-SCREENSHOT: v2 vs v3 trace side by side
+Here is the same month in Sentry, before and after. Each row is one `execute_tool record_payment` span: the naive agent (v0.1.0, left) against the final one (v0.4.2, right).
+
+![Every record_payment span for Cida's month, before and after the checks](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/2-before-after.png)
+
+And one refused call exactly as the span stores it, with its arguments and the reason the app gave back to the model:
+
+![A refused record_payment span: duplicate_of shot_3, one payment counts once](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/3-span-duplicate.png)
+
+### 4. Months it had never seen
+
+Getting Cida right after tuning on Cida proves little. So I wrote four new months, **with their correct answers committed to git before the agent ever ran on them**, and kept the ones that broke it:
+
+| Version | Worker (fictional) | Result | What the trace showed | Fix |
+|---|---|---|---|---|
+| v4 | Tereza 🇧🇷 | ✅ | an October receipt and an impossible date (31/11) were flagged and set aside | date checks: impossible, future, outside the month |
+| v4 | Carlos 🇺🇸 | ❌ ×2 | dollars recorded as **BRL** (the default); the model quoted "$90.00", the audio said "$90", and the cash was dropped | currency read from the source; refusals list the real amounts with their sentences |
+| v4.1 | Rosa 🇺🇸 | ❌ | OCR glued the date into `Dec3,2026at3:45PM`, the date check missed it, and a December receipt was counted | date parser tolerates glued OCR text |
+| v4.2 | all five, incl. **Jorge** 🇧🇷 (new, first try) | ✅ ×5 | Jorge's 01/12 Pix flagged and set aside; a "sent" receipt refused first | — |
+
+The v4.2 runs, and a re-run of the naive agent for the "before", all went to Sentry (conversation list above). The date check firing on Jorge's month, a month written after the last fix:
+
+![read_source span with comprova.flagged: dated 01/12/2026, outside the statement month](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/4-span-unseen-date.png)
+
+Two more lessons from the traces went into v4: model calls that fail with a connection error or timeout are retried with backoff (`comprova.retries` on the chat span), and `finish` is refused while a source with amounts is still unsettled; the second time, those sources go to a person instead of silently vanishing.
 
 ## Traces and Screenshots
 
-SCREENSHOTS (4)
+- Sentry project `comprova`. Traces: naive before `87aa39b52ca9459088f1174ba87f56fc`, Cida `25bd8970bc9547dc93c32abec421524d`, Jorge `4e7e992e94804f9a81d9421710a506df`, Rosa `8457b9f84b3d4acb85cf1dd2e40cda94`, Carlos `79fa60c5e610489890ae23d293f70b4a`, Tereza `d56b57b90760491f82721b907d8f65f1`.
+- The images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand.
+- Honest note: v0 to v3 were traced with the same spans into local JSONL files ([`traces/`](https://github.com/jenniferevangelista-de/comprova/tree/main/traces)) before I connected a Sentry project; the v0 bugs shown in Sentry come from re-running the naive agent there.
 
 ## Bonus
 

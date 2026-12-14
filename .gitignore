@@ -6,3 +6,5 @@ traces_llama.log
 out/*.log
 __pycache__/
 *.pyc
+video/work/
+video/out/
