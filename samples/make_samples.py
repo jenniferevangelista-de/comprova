@@ -140,6 +140,15 @@ def holdout():
     app_payment(r / "pay_2026-11-20_rosa_paid.jpg", amount="55.00", when="Nov 20, 2026 at 9:00 AM", other="Clean Supply Co. (fictional)", note="mops and spray", txn="SP2Q8W4E6R1T3Y5U7I9O", direction="out")
     app_payment(r / "pay_2026-12-03.jpg", amount="140.00", when="Dec 3, 2026 at 3:45 PM", other="Helen P. (fictional)", note="deep clean", txn="SP7Y1U3I5O9P2A4S6D8F")
     speak("Hi, this is Rosa. Last Sunday I cleaned an apartment for a neighbor, she paid me one hundred twenty dollars in cash.", "en_US-lessac-medium", r / "voice_1_cash")
+    j = HERE / "holdout" / "jorge"
+    j.mkdir(parents=True, exist_ok=True)
+    cli = ("Construtora Exemplo Ltda (fictícia)", "**.552.***/0001-**")
+    dona = ("Helena Costa (fictícia)", "***.903.114-**")
+    pix_receipt(j / "pix_2026-11-06_helena.jpg", direction="recebido", amount="450,00", when="06/11/2026 17:45", other=dona[0], other_doc=dona[1], txn="E00000000202611061745EXEMPLO21")
+    pix_receipt(j / "pix_2026-11-14_construtora.jpg", direction="recebido", amount="1.500,00", when="14/11/2026 12:00", other=cli[0], other_doc=cli[1], txn="E00000000202611141200EXEMPLO22")
+    pix_receipt(j / "pix_2026-11-21_material.jpg", direction="enviado", amount="310,00", when="21/11/2026 08:20", other="Depósito de Material (fictício)", other_doc="**.874.***/0001-**", txn="E00000000202611210820EXEMPLO23")
+    pix_receipt(j / "pix_2026-12-01_obra.jpg", direction="recebido", amount="600,00", when="01/12/2026 18:30", other=dona[0], other_doc=dona[1], txn="E00000000202612011830EXEMPLO24")
+    speak("Aqui é o Jorge. O muro da dona Helena ela pagou pelo Pix. Fora isso, fiz um reboco num sábado e recebi duzentos e cinquenta reais em dinheiro.", "pt_BR-faber-medium", j / "audio_1_reboco")
     speak("Oi, é a Tereza. No sábado fiz as unhas de quatro madrinhas num casamento, recebi cento e vinte reais em dinheiro.", "pt_BR-faber-medium", t / "audio_1_casamento")
 
 

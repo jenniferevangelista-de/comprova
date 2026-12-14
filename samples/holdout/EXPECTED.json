@@ -51,5 +51,22 @@
     "set_aside": [
       "pay_2026-12-03.jpg: dated December, outside the month"
     ]
+  },
+  "jorge": {
+    "folder": "samples/holdout/jorge",
+    "month": "2026-11",
+    "made": "after the v4.2 fixes, to test them on a set they were not written against: a bricklayer in Brazil",
+    "proven": {
+      "BRL": 1950.0
+    },
+    "declared": {
+      "BRL": 250.0
+    },
+    "not_counted": [
+      "pix_2026-11-21_material.jpg: money he SENT (building material)"
+    ],
+    "set_aside": [
+      "pix_2026-12-01_obra.jpg: dated December, outside the month"
+    ]
   }
 }
