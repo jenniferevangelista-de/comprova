@@ -1,0 +1,108 @@
+{
+  "folder": "samples/holdout/tereza",
+  "checks": {
+    "quote_must_match": true,
+    "no_duplicates": true,
+    "read_once": true,
+    "sent_is_not_income": true,
+    "voice_not_twice": true,
+    "stop_loops": true,
+    "short_memory": true,
+    "done_means_done": true,
+    "sane_dates": true
+  },
+  "seconds": 161.2,
+  "steps": 16,
+  "tokens_in": 18569,
+  "tokens_out": 750,
+  "finished": true,
+  "totals": {
+    "BRL": {
+      "proven": 145.0,
+      "declared": 120.0
+    }
+  },
+  "payments": [
+    {
+      "source_id": "voice_1",
+      "amount": 120.0,
+      "currency": "BRL",
+      "date": "",
+      "payer": "Teresa",
+      "quote": "recebi 120 reais em dinheiro.",
+      "kind": "declared",
+      "txn": ""
+    },
+    {
+      "source_id": "shot_2",
+      "amount": 60.0,
+      "currency": "BRL",
+      "date": "2026-11-02",
+      "payer": "Luana Ribeiro (ficticia)",
+      "quote": "Valor R$ 60,00",
+      "kind": "proven",
+      "txn": "E00000000202611021520EXEMPL011"
+    },
+    {
+      "source_id": "shot_3",
+      "amount": 85.0,
+      "currency": "BRL",
+      "date": "2026-11-09",
+      "payer": "Bruna Alves (ficticia)",
+      "quote": "Valor R$ 85,00",
+      "kind": "proven",
+      "txn": "E00000000202611091105EXEMPL012"
+    }
+  ],
+  "rejected": [
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_1",
+        "amount": 95.0,
+        "quote": "Valor R$ 95,00",
+        "date": "2026-10-28",
+        "payer": "Carla Menezes (ficticia)"
+      },
+      "why": "shot_1 is set aside for a person to check (dated 28/10/2026, outside the statement month 2026-11); go to the next source"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_4",
+        "amount": 85.0,
+        "quote": "Valor R$ 85,00",
+        "date": "2026-11-09",
+        "payer": "Bruna Alves (ficticia)"
+      },
+      "why": "already recorded from shot_3; one payment counts once"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_5",
+        "amount": 40.0,
+        "quote": "Valor R$ 40,00",
+        "date": "2026-11-18",
+        "payer": "Loja de Esmaltes (ficticia)"
+      },
+      "why": "shot_5 shows money the worker SENT, not income. Skip it"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_6",
+        "amount": 120.0,
+        "quote": "Valor R$ 120,00",
+        "date": "2026-11-20",
+        "payer": "João da Silva (ficticio)"
+      },
+      "why": "read shot_6 first"
+    }
+  ],
+  "set_aside": {
+    "shot_1": "dated 28/10/2026, outside the statement month 2026-11",
+    "shot_6": "impossible date on the screenshot: 31/11/2026 (that day does not exist)"
+  },
+  "traces": "traces/v4_tereza.jsonl"
+}

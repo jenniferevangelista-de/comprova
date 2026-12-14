@@ -1,0 +1,116 @@
+{
+  "folder": "samples/carlos",
+  "checks": {
+    "quote_must_match": true,
+    "no_duplicates": true,
+    "read_once": true,
+    "sent_is_not_income": true,
+    "voice_not_twice": true,
+    "stop_loops": true,
+    "short_memory": true,
+    "done_means_done": true,
+    "sane_dates": true
+  },
+  "seconds": 178.2,
+  "steps": 13,
+  "tokens_in": 14050,
+  "tokens_out": 745,
+  "finished": true,
+  "totals": {
+    "BRL": {
+      "proven": 1227.5,
+      "declared": 0.0
+    }
+  },
+  "payments": [
+    {
+      "source_id": "shot_1",
+      "amount": 45.0,
+      "currency": "BRL",
+      "date": "2026-11-02",
+      "payer": "Rita M.",
+      "quote": "$45.00",
+      "kind": "proven",
+      "txn": ""
+    },
+    {
+      "source_id": "shot_2",
+      "amount": 62.5,
+      "currency": "BRL",
+      "date": "2026-11-09",
+      "payer": "Dan K.",
+      "quote": "$62.50",
+      "kind": "proven",
+      "txn": ""
+    },
+    {
+      "source_id": "shot_3",
+      "amount": 1120.0,
+      "currency": "BRL",
+      "date": "2026-11-11",
+      "payer": "FastBite Kitchen",
+      "quote": "$1,120.00",
+      "kind": "proven",
+      "txn": ""
+    }
+  ],
+  "rejected": [
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_1",
+        "amount": 45.0,
+        "quote": "45.00 BRL",
+        "date": "2026-11-02",
+        "payer": "unknown"
+      },
+      "why": "that quote is not in shot_1. Copy the words exactly as read_source returned them"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_2",
+        "amount": 62.5,
+        "quote": "62.50 BRL",
+        "date": "2026-11-09",
+        "payer": "unknown"
+      },
+      "why": "that quote is not in shot_2. Copy the words exactly as read_source returned them"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_3",
+        "amount": 1120.0,
+        "quote": "1120.00 BRL",
+        "date": "2026-11-11",
+        "payer": "unknown"
+      },
+      "why": "that quote is not in shot_3. Copy the words exactly as read_source returned them"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "voice_1",
+        "amount": 90.0,
+        "quote": "$90.00",
+        "date": "2026-11-11",
+        "payer": "unknown"
+      },
+      "why": "that quote is not in voice_1. Copy the words exactly as read_source returned them"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "voice_1",
+        "amount": 6.0,
+        "quote": "$6.00",
+        "date": "2026-11-11",
+        "payer": "unknown"
+      },
+      "why": "that quote is not in voice_1. Copy the words exactly as read_source returned them"
+    }
+  ],
+  "set_aside": {},
+  "traces": "traces/v4_carlos.jsonl"
+}
