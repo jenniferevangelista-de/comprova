@@ -41,6 +41,27 @@ Each fix below is a rule in [`comprova/agent.py`](comprova/agent.py) (`Checks`) 
 
 Result tables (tokens, seconds, totals) for each version: [`docs/RESULTS.md`](docs/RESULTS.md).
 
+### Months it had never seen
+
+Four more months, each with its correct answer committed to git **before** the agent ever ran on it ([`samples/holdout/EXPECTED.json`](samples/holdout/EXPECTED.json)):
+
+| Version | What broke | Fix |
+|---|---|---|
+| 0.4 | Carlos (US): dollars labelled BRL; "$90" cash dropped over a "$90.00" quote | currency read from the source; refusals list the real amounts and their sentences |
+| 0.4.1 | Rosa (US): OCR glued `Dec3,2026at3:45PM`, a December receipt counted | date parser tolerates glued text |
+| 0.4.2 | — | **all five months right**, including Jorge, written after the last fix, on the first run |
+
+Also in 0.4: impossible, future and out-of-month dates are flagged for a person; failed model calls are retried with backoff; `finish` is refused while a source with amounts is unsettled.
+
+## In Sentry
+
+All 0.4.2 runs, and a re-run of the naive agent, are in the Sentry project `comprova`. The pictures are drawn from the Sentry CLI's own JSON ([`docs/sentry/data`](docs/sentry/data), [`make_images.py`](docs/sentry/make_images.py)):
+
+![Six agent conversations in Sentry](docs/sentry/1-conversations.png)
+![Every record_payment span, before and after](docs/sentry/2-before-after.png)
+
+🎥 Demo video: [`docs/comprova-demo.mp4`](docs/comprova-demo.mp4)
+
 ## What it does not do
 
 - ❌ It does not verify a bank: it proves what the screenshots *say*, and says so on the statement.
