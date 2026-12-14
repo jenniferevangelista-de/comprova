@@ -243,3 +243,38 @@ class AgentwareLessons(unittest.TestCase):
             agent.SLEEP, agent.RETRYABLE = old
         self.assertEqual(msg.content, "hi")
         self.assertEqual(calls["n"], 3)
+
+
+class UnseenSetFixes(unittest.TestCase):
+    """Found by Carlos's set, which no version had seen before the v4 run."""
+
+    def test_currency_comes_from_the_source(self):
+        run = make_run(texts={"shot_1": "SamplePay\nRita M. paid you\n$45.00\nNov 2, 2026"})
+        agent.tool_record_payment(run, {"source_id": "shot_1", "amount": 45, "quote": "$45.00"})
+        self.assertEqual(run.payments[0].currency, "USD")
+        with self.assertRaises(agent.Rejected):
+            agent.tool_record_payment(make_run(texts={"shot_2": "R$ 180,00"}), {"source_id": "shot_2", "amount": 180, "quote": "R$ 180,00", "currency": "USD"})
+
+    def test_refused_quote_hands_back_the_exact_words(self):
+        voice = "Hey, it's Carlos. On Saturday I did six cash deliveries, $90 in cash total."
+        run = make_run(texts={"voice_1": voice})
+        with self.assertRaises(agent.Rejected) as e:
+            agent.tool_record_payment(run, {"source_id": "voice_1", "amount": 90, "quote": "$90.00"})
+        self.assertIn("On Saturday I did six cash deliveries, $90 in cash total.", str(e.exception))
+        agent.tool_record_payment(run, {"source_id": "voice_1", "amount": 90, "quote": "On Saturday I did six cash deliveries, $90 in cash total."})
+        self.assertEqual(run.payments[0].kind, "declared")
+
+    def test_finish_does_not_drop_a_source_with_amounts(self):
+        run = make_run(texts={"voice_1": "six cash deliveries, $90 in cash total."})
+        with self.assertRaises(agent.Rejected):
+            agent.tool_finish(run, {})
+        agent.tool_finish(run, {})  # asked again: it finishes, and the cash goes to a person, not to nowhere
+        self.assertTrue(run.finished)
+        self.assertIn("voice_1", run.review)
+
+    def test_sent_and_duplicate_screenshots_count_as_settled(self):
+        run = make_run(texts={"shot_1": PIX_IN, "shot_2": PIX_IN_AGAIN, "shot_3": PIX_OUT})
+        agent.tool_record_payment(run, {"source_id": "shot_1", "amount": 180, "quote": "R$ 180,00"})
+        agent.tool_finish(run, {})
+        self.assertTrue(run.finished)
+        self.assertEqual(run.review, {})

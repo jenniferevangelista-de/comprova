@@ -220,6 +220,25 @@ def date_problem(text: str, month: str = "", today: date | None = None) -> str:
     return ""
 
 
+_CURRENCY_SIGNS = (("R$", "BRL"), ("KSh", "KES"), ("₹", "INR"), ("US$", "USD"), ("$", "USD"), ("reais", "BRL"), ("dollars", "USD"))
+
+
+def currency_in(text: str) -> str:
+    """The currency the source itself shows. The model is not trusted with it: Carlos's dollars came back as reais."""
+    for sign, code in _CURRENCY_SIGNS:
+        if sign in text:
+            return code
+    return ""
+
+
+def sentence_with(text: str, amount: float) -> str:
+    """The sentence or line of a source that holds an amount, copied exactly, to hand back to the model."""
+    for part in re.split(r"(?<=[.!?])\s+|\n", text):
+        if any(abs(n - amount) < 0.005 for n in numbers_in(part)):
+            return part.strip()
+    return ""
+
+
 APP_WORDS = ("pix", "venmo", "zelle", "cash app", "transferencia", "transfer", "pelo app", "through the app", "m-pesa", "upi")
 CASH_WORDS = ("dinheiro", "em maos", "em especie", "cash", "in hand")
 
@@ -274,6 +293,13 @@ def settled(run: Run, sid: str) -> str:
         return "recorded " + ", ".join(f"{p.amount:.2f} {p.currency} ({p.kind})" for p in got)
     if sid in run.review:
         return "set aside for a person"
+    src, text = run.sources[sid], run.reads.get(sid, "")
+    if run.checks.sent_is_not_income and src.kind == "screenshot" and any(w in _norm(text) for w in SENT_WORDS):
+        return "nothing to add (money the worker sent)"
+    if run.checks.no_duplicates and src.kind == "screenshot":
+        txn = _txn_id(text)
+        if txn and any(p.txn == txn for p in run.payments):
+            return "nothing to add (the same transaction is already recorded)"
     for r in run.rejected:
         if r["tool"] == "record_payment" and str(r["args"].get("source_id")) == sid and any(k in r["why"] for k in FINAL_REFUSALS):
             return "nothing to add (" + r["why"].split(";")[0][:80] + ")"
@@ -368,7 +394,11 @@ def tool_record_payment(run: Run, args: dict) -> str:
         if not text:
             raise Rejected(f"read {sid} first")
         if not quote or _norm(quote) not in _norm(text):
-            raise Rejected(f"that quote is not in {sid}. Copy the words exactly as read_source returned them")
+            # Carlos's trace: Whisper wrote "$90", the model quoted "$90.00", was refused and gave up on the cash.
+            # Hand back the exact words that hold that amount, so the next try can succeed.
+            exact = sentence_with(text, amount)
+            hint = f' The words in {sid} that hold {amount:.2f} are: "{exact}". Quote those.' if exact else ""
+            raise Rejected(f"that quote is not in {sid}. Copy the words exactly as read_source returned them.{hint}")
         if not any(abs(n - amount) < 0.005 for n in numbers_in(quote)):
             found = numbers_in(quote)
             hint = f" Amounts in this quote: {', '.join(f'{n:.2f}' for n in found)}." if found else ""
@@ -403,10 +433,14 @@ def tool_record_payment(run: Run, args: dict) -> str:
                 span.set_attribute("comprova.duplicate_of", sid)
             raise Rejected(f"already recorded from {sid}; one payment counts once")
 
+    shown = currency_in(text) if c.quote_must_match else ""
+    asked = (str(args.get("currency") or "")).upper()[:3]
+    if shown and asked and asked != shown:
+        raise Rejected(f"{sid} shows {shown}, not {asked}. Record it in {shown}")
     p = Payment(
         source_id=sid,
         amount=amount,
-        currency=(str(args.get("currency") or "BRL")).upper()[:3],
+        currency=shown or asked or "BRL",
         date=str(args.get("date") or ""),
         payer=str(args.get("payer") or ""),
         quote=quote,
@@ -424,6 +458,20 @@ def tool_finish(run: Run, args: dict) -> str:
     unread = [s for s in run.sources if s not in run.reads]
     if run.checks.read_once and unread:
         raise Rejected(f"not done yet: you have not read {', '.join(unread)}")
+    if run.checks.done_means_done:
+        # Carlos's trace: the model's record of the cash was refused, and it called finish in the same turn,
+        # so $90 vanished without a word. A source with amounts must end recorded, refused for a reason, or with a person.
+        loose = [s for s in run.sources if s in run.reads and not settled(run, s) and numbers_in(run.reads[s])]
+        run.finish_refused = getattr(run, "finish_refused", 0)
+        if loose and run.finish_refused >= 1:
+            # asked once already: finish, but hand each loose source to a person with the reason, never drop it
+            for s in loose:
+                run.review[s] = "had amounts and nothing was recorded from it"
+            loose = []
+        if loose:
+            run.finish_refused += 1
+            raise Rejected("not done yet: " + "; ".join(
+                f"{s} has amounts ({', '.join(f'{n:.2f}' for n in numbers_in(run.reads[s])[:4])}) and nothing was recorded from it" for s in loose))
     run.finished = True
     run.note = str(args.get("note", ""))
     return "done"
