@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 import sentry_sdk
-from openai import OpenAI
+from openai import APIConnectionError, APITimeoutError, InternalServerError, OpenAI, RateLimitError
 
 from . import evidence
 
@@ -107,6 +107,7 @@ class Checks:
     stop_loops: bool = True  # the same refused call 3 times: set the source aside for a person and move on
     short_memory: bool = True  # send the model a progress note + recent turns, not the whole history every step
     done_means_done: bool = True  # a source already settled is not handed back as raw text, and the app says when to finish
+    sane_dates: bool = True  # a screenshot with an impossible date, or a date outside the month, goes to a person, not into the total
 
     @classmethod
     def naive(cls) -> "Checks":
@@ -176,6 +177,49 @@ def numbers_in(text: str) -> list[float]:
     return out
 
 
+_MONTHS = {
+    "jan": 1, "fev": 2, "feb": 2, "mar": 3, "abr": 4, "apr": 4, "mai": 5, "may": 5, "jun": 6, "jul": 7,
+    "ago": 8, "aug": 8, "set": 9, "sep": 9, "out": 10, "oct": 10, "nov": 11, "dez": 12, "dec": 12,
+}
+
+
+def dates_in(text: str) -> list[tuple[str, date | None]]:
+    """Every calendar date written on a source, as (the words, the date or None when no such day exists).
+
+    31/11/2026 comes back as ("31/11/2026", None): November has 30 days. A small model copies such a
+    date without noticing, so the code checks it, not the model."""
+    out: list[tuple[str, date | None]] = []
+
+    def add(raw, y, m, d):
+        try:
+            out.append((raw, date(int(y), int(m), int(d))))
+        except ValueError:
+            out.append((raw, None))
+
+    for m in re.finditer(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", text):  # 03/11/2026 (day first: Brazil)
+        add(m.group(), m.group(3), m.group(2), m.group(1))
+    for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", text):  # 2026-11-03
+        add(m.group(), m.group(1), m.group(2), m.group(3))
+    for m in re.finditer(r"\b([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4})\b", text):  # Nov 2, 2026
+        mon = _MONTHS.get(m.group(1).lower())
+        if mon:
+            add(m.group(), m.group(3), mon, m.group(2))
+    return out
+
+
+def date_problem(text: str, month: str = "", today: date | None = None) -> str:
+    """Why the dates on a source make it unfit to count, or '' when they are fine."""
+    today = today or date.today()
+    for raw, d in dates_in(text):
+        if d is None:
+            return f"impossible date on the screenshot: {raw} (that day does not exist)"
+        if d > today:
+            return f"date in the future: {raw}"
+        if month and d.strftime("%Y-%m") != month:
+            return f"dated {raw}, outside the statement month {month}"
+    return ""
+
+
 APP_WORDS = ("pix", "venmo", "zelle", "cash app", "transferencia", "transfer", "pelo app", "through the app", "m-pesa", "upi")
 CASH_WORDS = ("dinheiro", "em maos", "em especie", "cash", "in hand")
 
@@ -198,6 +242,7 @@ class Payment:
 class Run:
     sources: dict
     checks: Checks
+    month: str = ""  # YYYY-MM the statement covers; a screenshot dated outside it is set aside
     payments: list = field(default_factory=list)
     rejected: list = field(default_factory=list)
     reads: dict = field(default_factory=dict)
@@ -271,7 +316,24 @@ def tool_read_source(run: Run, args: dict) -> str:
         span.set_attribute("comprova.chars", len(text))
     src.text = text
     run.reads[sid] = text
+    flag = _check_dates(run, sid, text)
+    if flag:
+        return (_with_amounts(run, text) or "") + f"\n[app check: {flag}. {sid} is set aside for a person to check; do not record it, go to the next source]"
     return _with_amounts(run, text) or "(nothing readable on this source)"
+
+
+def _check_dates(run: Run, sid: str, text: str) -> str:
+    """Obviously wrong data is shown to a person, never passed on silently (Agentware judges' note on Fetch)."""
+    src = run.sources[sid]
+    if not run.checks.sane_dates or src.kind != "screenshot":
+        return ""
+    why = date_problem(text, run.month)
+    if why:
+        run.review[sid] = why
+        span = sentry_sdk.get_current_span()
+        if span:
+            span.set_attribute("comprova.flagged", why)
+    return why
 
 
 def _with_amounts(run: Run, text: str) -> str:
@@ -293,10 +355,12 @@ def tool_record_payment(run: Run, args: dict) -> str:
         amount = round(float(args.get("amount")), 2)
     except (TypeError, ValueError):
         raise Rejected("amount must be a number like 150.00")
-    if sid in run.review:
-        raise Rejected(f"{sid} is set aside for a person to check; go to the next source")
-    quote = str(args.get("quote", "")).strip()
     text = run.reads.get(sid, src.text)
+    if text and sid not in run.review:
+        _check_dates(run, sid, text)
+    if sid in run.review:
+        raise Rejected(f"{sid} is set aside for a person to check ({run.review[sid]}); go to the next source")
+    quote = str(args.get("quote", "")).strip()
     c = run.checks
     span = sentry_sdk.get_current_span()
 
@@ -390,6 +454,12 @@ def _parts(messages: list[dict]) -> str:
     return json.dumps(out, ensure_ascii=False)
 
 
+CHAT_TRIES = 4
+BACKOFF = (1.0, 3.0, 9.0)
+SLEEP = time.sleep
+RETRYABLE = (APIConnectionError, APITimeoutError, RateLimitError, InternalServerError)
+
+
 def _chat(client: OpenAI, model: str, messages: list[dict], provider: str):
     with sentry_sdk.start_span(
         name=f"chat {model}",
@@ -406,11 +476,22 @@ def _chat(client: OpenAI, model: str, messages: list[dict], provider: str):
         },
     ) as span:
         t0 = time.perf_counter()
-        try:
-            r = client.chat.completions.create(model=model, messages=messages, tools=TOOLS, temperature=0.0, max_tokens=700)
-        except Exception as e:
-            span.set_attribute("error.type", type(e).__name__)
-            raise
+        r = None
+        for attempt in range(CHAT_TRIES):
+            try:
+                r = client.chat.completions.create(model=model, messages=messages, tools=TOOLS, temperature=0.0, max_tokens=700)
+                break
+            except RETRYABLE as e:
+                # a busy or restarting model server: wait and try again instead of losing the whole statement
+                span.set_attribute("comprova.retries", attempt + 1)
+                sentry_sdk.add_breadcrumb(category="gen_ai", message=f"model call failed ({type(e).__name__}), retry {attempt + 1}", level="warning")
+                if attempt + 1 == CHAT_TRIES:
+                    span.set_attribute("error.type", type(e).__name__)
+                    raise
+                SLEEP(BACKOFF[attempt])
+            except Exception as e:
+                span.set_attribute("error.type", type(e).__name__)
+                raise
         msg = r.choices[0].message
         out = [{"role": "assistant", "parts": []}]
         if msg.content:
@@ -529,6 +610,7 @@ def run_agent(
     base_url: str | None = None,
     provider: str = "llama.cpp",
     worker: str = "worker",
+    month: str = "",
     max_steps: int = 40,
     conversation_id: str | None = None,
     on_event=None,
@@ -536,7 +618,7 @@ def run_agent(
     checks = checks or Checks()
     model = model or os.environ.get("COMPROVA_MODEL", "qwen2.5-3b-instruct")
     client = OpenAI(base_url=base_url or os.environ.get("COMPROVA_BASE_URL", "http://127.0.0.1:8080/v1"), api_key=os.environ.get("COMPROVA_API_KEY", "local"))
-    run = Run(sources=build_sources([Path(p) for p in paths]), checks=checks)
+    run = Run(sources=build_sources([Path(p) for p in paths]), checks=checks, month=month)
     sentry_sdk.ai.set_conversation_id(conversation_id or f"comprova-{uuid.uuid4().hex[:12]}")
     sentry_sdk.set_user({"id": worker})
     messages = [
@@ -587,6 +669,7 @@ def run_agent(
         agent_span.set_attribute("comprova.payments", len(run.payments))
         agent_span.set_attribute("comprova.rejected", len(run.rejected))
         agent_span.set_attribute("comprova.set_aside", len(run.review))
+        agent_span.set_attribute("comprova.month", month)
         if not run.finished:
             agent_span.status = "error"
             agent_span.set_attribute("error.type", "StepLimit")

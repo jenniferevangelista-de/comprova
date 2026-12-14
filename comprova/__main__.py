@@ -18,6 +18,7 @@ def main(argv=None):
     ap.add_argument("folder")
     ap.add_argument("--worker", default="worker")
     ap.add_argument("--period", default="")
+    ap.add_argument("--month", default="", help="YYYY-MM: screenshots dated outside it go to a person")
     ap.add_argument("--lang", default="pt", choices=["pt", "en"])
     ap.add_argument("--naive", action="store_true", help="turn off every check, to reproduce the first version")
     ap.add_argument("--off", default="", help="comma list of checks to turn off")
@@ -44,7 +45,7 @@ def main(argv=None):
             print(f"  {k['name']} => {k['result'][:160].replace(chr(10), ' | ')}")
 
     t0 = time.perf_counter()
-    run = agent.run_agent(files, checks=checks, worker=a.worker, on_event=show)
+    run = agent.run_agent(files, checks=checks, worker=a.worker, month=a.month, on_event=show)
     secs = time.perf_counter() - t0
     sentry_sdk.flush()
     out = Path(a.out)

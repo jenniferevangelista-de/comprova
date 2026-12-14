@@ -115,5 +115,25 @@ def main():
         speak("Hey, it's Carlos. On Saturday I did six cash deliveries at the farmers market, ninety dollars in cash total.", "en_US-lessac-medium", carlos / "voice_1_cash")
 
 
+
+def holdout():
+    """Tereza, a manicure in Recife: a set the agent had never seen, with its answers in holdout/EXPECTED.json."""
+    t = HERE / "holdout" / "tereza"
+    t.mkdir(parents=True, exist_ok=True)
+    luana = ("Luana Ribeiro (fictícia)", "***.774.201-**")
+    bruna = ("Bruna Alves (fictícia)", "***.390.558-**")
+    carla = ("Carla Menezes (fictícia)", "***.612.047-**")
+    pix_receipt(t / "pix_2026-11-02_luana.jpg", direction="recebido", amount="60,00", when="02/11/2026 15:20", other=luana[0], other_doc=luana[1], txn="E00000000202611021520EXEMPLO11")
+    pix_receipt(t / "pix_2026-11-09_bruna.jpg", direction="recebido", amount="85,00", when="09/11/2026 11:05", other=bruna[0], other_doc=bruna[1], txn="E00000000202611091105EXEMPLO12")
+    # the same Pix again, screenshotted a week later
+    pix_receipt(t / "pix_2026-11-16_bruna_again.jpg", direction="recebido", amount="85,00", when="09/11/2026 11:05", other=bruna[0], other_doc=bruna[1], txn="E00000000202611091105EXEMPLO12", extra_status=True)
+    # a day that does not exist (November has 30 days): a broken or edited receipt, for a person to look at
+    pix_receipt(t / "pix_2026-11-31_luana.jpg", direction="recebido", amount="70,00", when="31/11/2026 16:40", other=luana[0], other_doc=luana[1], txn="E00000000202611311640EXEMPLO13")
+    # a real Pix, but from October: not this month's income
+    pix_receipt(t / "pix_2026-10-28_carla.jpg", direction="recebido", amount="95,00", when="28/10/2026 18:10", other=carla[0], other_doc=carla[1], txn="E00000000202610281810EXEMPLO14")
+    pix_receipt(t / "pix_2026-11-18_esmaltes.jpg", direction="enviado", amount="40,00", when="18/11/2026 10:30", other="Loja de Esmaltes (fictícia)", other_doc="**.208.***/0001-**", txn="E00000000202611181030EXEMPLO15")
+    speak("Oi, é a Tereza. No sábado fiz as unhas de quatro madrinhas num casamento, recebi cento e vinte reais em dinheiro.", "pt_BR-faber-medium", t / "audio_1_casamento")
+
+
 if __name__ == "__main__":
-    main()
+    main() if "--holdout" not in sys.argv else holdout()

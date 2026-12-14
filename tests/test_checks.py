@@ -186,3 +186,60 @@ class V3Fixes(unittest.TestCase):
             out = agent._run_tool(run, "record_payment", '{"source_id":"voice_2","amount":350,"quote":"trezentos e cinquenta"}', f"x{i}")
         self.assertIn("already done", out)
         self.assertNotIn("voice_2", run.review)
+
+
+class AgentwareLessons(unittest.TestCase):
+    """Judges' notes on an earlier agent: flag obviously wrong data, and retry a failed model call."""
+
+    def test_impossible_date_goes_to_a_person(self):
+        self.assertEqual(agent.dates_in("31/11/2026 10:00")[0][1], None)
+        run = make_run(texts={"shot_1": "Pix recebido\nR$ 70,00\nData e hora\n31/11/2026 10:00"})
+        run.month = "2026-11"
+        with self.assertRaises(agent.Rejected) as e:
+            agent.tool_record_payment(run, {"source_id": "shot_1", "amount": 70, "quote": "R$ 70,00"})
+        self.assertIn("impossible date", str(e.exception))
+        self.assertIn("shot_1", run.review)
+        self.assertEqual(run.payments, [])
+
+    def test_outside_the_month_goes_to_a_person(self):
+        run = make_run(texts={"shot_1": "Pix recebido\nR$ 95,00\n28/10/2026 18:00"})
+        run.month = "2026-11"
+        with self.assertRaises(agent.Rejected):
+            agent.tool_record_payment(run, {"source_id": "shot_1", "amount": 95, "quote": "R$ 95,00"})
+        self.assertIn("outside the statement month", run.review["shot_1"])
+
+    def test_good_dates_pass_in_both_formats(self):
+        self.assertEqual(agent.date_problem("03/11/2026 18:42", "2026-11"), "")
+        self.assertEqual(agent.date_problem("Nov 2, 2026 at 7:41 PM", "2026-11"), "")
+        self.assertIn("future", agent.date_problem("03/11/2099", ""))
+
+    def test_check_off_lets_it_through(self):
+        run = make_run(checks=agent.Checks(sane_dates=False), texts={"shot_1": "Pix recebido\nR$ 70,00\n31/11/2026"})
+        run.month = "2026-11"
+        agent.tool_record_payment(run, {"source_id": "shot_1", "amount": 70, "quote": "R$ 70,00"})
+        self.assertEqual(len(run.payments), 1)
+
+    def test_model_call_is_retried_then_succeeds(self):
+        from types import SimpleNamespace
+
+        class Busy(Exception):
+            pass
+
+        calls = {"n": 0}
+        ok = SimpleNamespace(id="r1", model="m", usage=None, choices=[SimpleNamespace(finish_reason="stop", message=SimpleNamespace(content="hi", tool_calls=None))])
+
+        def create(**_):
+            calls["n"] += 1
+            if calls["n"] < 3:
+                raise Busy()
+            return ok
+
+        client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+        old = agent.SLEEP, agent.RETRYABLE
+        agent.SLEEP, agent.RETRYABLE = (lambda s: None), (Busy,)
+        try:
+            msg, _ = agent._chat(client, "m", [{"role": "user", "content": "x"}], "test")
+        finally:
+            agent.SLEEP, agent.RETRYABLE = old
+        self.assertEqual(msg.content, "hi")
+        self.assertEqual(calls["n"], 3)
