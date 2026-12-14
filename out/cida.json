@@ -11,7 +11,7 @@
     "done_means_done": true,
     "sane_dates": true
   },
-  "seconds": 153.2,
+  "seconds": 119.5,
   "steps": 21,
   "tokens_in": 24394,
   "tokens_out": 922,
@@ -121,5 +121,5 @@
     }
   ],
   "set_aside": {},
-  "traces": "traces/v41_cida.jsonl"
+  "traces": "sentry"
 }

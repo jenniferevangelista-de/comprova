@@ -299,3 +299,12 @@ class V41Fixes(unittest.TestCase):
             agent.tool_record_payment(run, {"source_id": "shot_4", "amount": 100, "quote": "100.00 USD"})
         self.assertIn("SENT", str(e.exception))
         self.assertIn("nothing to add", agent.settled(run, "shot_4"))
+
+
+class V42Fixes(unittest.TestCase):
+    def test_set_aside_reason_is_not_nested(self):
+        run = make_run(texts={"shot_5": "Helen P. paid you | $140.00 | Dec3,2026at3:45PM"})
+        run.month = "2026-11"
+        for _ in range(5):
+            agent._run_tool(run, "record_payment", '{"source_id": "shot_5", "amount": 140, "quote": "$140.00"}', "c1")
+        self.assertTrue(run.review["shot_5"].startswith("dated Dec3,2026"))

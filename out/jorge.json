@@ -1,0 +1,85 @@
+{
+  "folder": "samples/holdout/jorge",
+  "checks": {
+    "quote_must_match": true,
+    "no_duplicates": true,
+    "read_once": true,
+    "sent_is_not_income": true,
+    "voice_not_twice": true,
+    "stop_loops": true,
+    "short_memory": true,
+    "done_means_done": true,
+    "sane_dates": true
+  },
+  "seconds": 119.2,
+  "steps": 13,
+  "tokens_in": 14434,
+  "tokens_out": 566,
+  "finished": true,
+  "totals": {
+    "BRL": {
+      "proven": 1950.0,
+      "declared": 250.0
+    }
+  },
+  "payments": [
+    {
+      "source_id": "voice_1",
+      "amount": 250.0,
+      "currency": "BRL",
+      "date": "",
+      "payer": "dona Helena",
+      "quote": "Fora isso, fiz um rebouco no sábado e recebi 250 reais em dinheiro.",
+      "kind": "declared",
+      "txn": ""
+    },
+    {
+      "source_id": "shot_1",
+      "amount": 450.0,
+      "currency": "BRL",
+      "date": "2026-11-06",
+      "payer": "Helena Costa (ficticia)",
+      "quote": "R$ 450.00",
+      "kind": "proven",
+      "txn": "E00000000202611061745EXEMPL021"
+    },
+    {
+      "source_id": "shot_2",
+      "amount": 1500.0,
+      "currency": "BRL",
+      "date": "2026-11-14",
+      "payer": "Construtora Exemplo Ltda (ficticia)",
+      "quote": "R$ 1.500,00",
+      "kind": "proven",
+      "txn": "E00000000202611141200EXEMPL022"
+    }
+  ],
+  "rejected": [
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_3",
+        "amount": 310.0,
+        "quote": "R$ 310,00",
+        "date": "2026-11-21",
+        "payer": "Deposito de Material (ficticio)"
+      },
+      "why": "shot_3 shows money the worker SENT, not income. Skip it"
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_4",
+        "amount": 250.0,
+        "quote": "R$ 250,00",
+        "date": "2026-11-15",
+        "payer": "Cliente (ficticio)"
+      },
+      "why": "read shot_4 first"
+    }
+  ],
+  "set_aside": {
+    "shot_4": "dated 01/12/2026, outside the statement month 2026-11"
+  },
+  "traces": "sentry"
+}

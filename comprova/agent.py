@@ -634,7 +634,7 @@ def _run_tool(run: Run, name: str, raw_args: str, call_id: str) -> str:
                     span.set_attribute("error.type", "LoopStopped")
                     return (f"STOP: you sent this same call {run.refusals[key]} times and it was refused each time. "
                             f"{sid} is already done: {done}. Go to the next source.")
-                run.review[sid] = str(e)
+                run.review.setdefault(sid, str(e))  # keep the first reason; a refusal of a set-aside source would nest it
                 span.set_attribute("error.type", "LoopStopped")
                 return (f"STOP: you sent this same call {run.refusals[key]} times and it was refused each time. "
                         f"{sid} is set aside for a person to check. Do not record anything else from {sid}; go to the next source.")

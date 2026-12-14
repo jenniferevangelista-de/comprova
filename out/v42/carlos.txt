@@ -1,0 +1,29 @@
+  model -> list_sources({})
+  list_sources => [{"source_id": "shot_1", "kind": "screenshot", "file": "pay_2026-11-02.jpg"}, {"source_id": "shot_2", "kind": "screenshot", "file": "pay_2026-11-09.jpg"}, {"sou
+  model -> list_sources({})
+  list_sources => [{"source_id": "shot_1", "kind": "screenshot", "file": "pay_2026-11-02.jpg"}, {"source_id": "shot_2", "kind": "screenshot", "file": "pay_2026-11-09.jpg"}, {"sou
+  model -> read_source({"source_id": "shot_1"})
+  read_source => SamplePay | Rita M. (fictional) paid you | $45.00 | "groceries run, thanks!" | Nov 2, 2026 at 7:41 PM | TransactionIDSP7Q2K9X4M1B8N3V6C5Z | SAMPLE-fictional app and people | 
+  model -> record_payment({"source_id": "shot_1", "amount": 45.00, "quote": "Rita M. (fictional) paid you $45.00", "date": "2026-11-02", "payer": "Rita M. (fictional)"})
+  record_payment => recorded 45.00 USD from shot_1 (proven)
+  model -> read_source({"source_id": "shot_2"})
+  read_source => SamplePay | Dan K. (fictional) paid you | $62.50 | "3 deliveries" | Nov9,2026at8:02 PM | TransactionIDSP1W8E3R6T2Y9U417O0P | SAMPLE-fictional appand people | [amounts the app
+  model -> record_payment({"source_id": "shot_2", "amount": 62.5, "quote": "Dan K. (fictional) paid you $62.50", "date": "2026-11-09", "payer": "Dan K. (fictional)"})
+  record_payment => recorded 62.50 USD from shot_2 (proven)
+  model -> read_source({"source_id": "shot_3"})
+  read_source => SamplePay | FastBite Kitchen (fictional) paid y | $1,120.00 | "weekly payout" | Nov 11,2026 at 6:00AM | TransactionIDSP5A4S3D2F1G0H9j8K7L | SAMPLE-fictionalappandpeople | [am
+  model -> record_payment({"source_id": "shot_3", "amount": 1120.0, "quote": "FastBite Kitchen (fictional) paid you $1,120.00", "date": "2026-11-11", "payer": "FastBite Kitchen (fictional)"})
+  record_payment => REJECTED: that quote is not in shot_3. Copy the words exactly as read_source returned them. The words in shot_3 that hold 1120.00 are: "$1,120.00". Quote those.
+  model -> record_payment({"source_id": "shot_3", "amount": 1120.0, "quote": "$1,120.00", "date": "2026-11-11", "payer": "FastBite Kitchen (fictional)"})
+  record_payment => recorded 1120.00 USD from shot_3 (proven)
+  model -> read_source({"source_id": "shot_4"})
+  read_source => SamplePay | You paid Bike Fix Shop (fictional) | $38.00 | "brake pads" | Nov13,2026at9:15AM | TransactionIDSP0Z9X8C7V6B5N4M3Q2W | SAMPLE-fictional appandpeople | [amounts the
+  model -> read_source({"source_id": "voice_1"})
+  read_source => Hey, it's Carlos. On Saturday I did six cash deliveries at the farmer's market, $90 in cash total. | [amounts the app found in this text: 90.00, 6.00]
+  model -> read_source({"source_id": "shot_5"})
+  read_source => ERROR: "no source called 'shot_5'; call list_sources"
+  model -> record_payment({"source_id": "voice_1", "amount": 90.00, "quote": "Hey, it's Carlos. On Saturday I did six cash deliveries at the farmer's market, $90 in cash total."})
+  record_payment => recorded 90.00 USD from voice_1 (declared) | Every source is done. Call finish now.
+  model -> finish({"note": ""})
+  finish => done
+{"seconds": 113.2, "steps": 14, "tokens_in": 15274, "tokens_out": 762, "finished": true, "totals": {"USD": {"proven": 1227.5, "declared": 90.0}}, "set_aside": {}}

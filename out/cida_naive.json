@@ -4,12 +4,17 @@
     "quote_must_match": false,
     "no_duplicates": false,
     "read_once": false,
-    "sent_is_not_income": false
+    "sent_is_not_income": false,
+    "voice_not_twice": false,
+    "stop_loops": false,
+    "short_memory": false,
+    "done_means_done": false,
+    "sane_dates": false
   },
-  "seconds": 1177.4,
+  "seconds": 105.1,
   "steps": 18,
-  "tokens_in": 32505,
-  "tokens_out": 808,
+  "tokens_in": 32416,
+  "tokens_out": 795,
   "finished": true,
   "totals": {
     "BRL": {
@@ -34,7 +39,7 @@
       "currency": "BRL",
       "date": "",
       "payer": "dona Lucia",
-      "quote": "recebi 200 reais em dinheiro, em mãos",
+      "quote": "200 reais em dinheiro, em mãos",
       "kind": "declared",
       "txn": ""
     },
@@ -74,7 +79,7 @@
       "currency": "BRL",
       "date": "2026-11-10",
       "payer": "Marta Souza",
-      "quote": "14:52 87% Banco Exemplo\nPix recebido\nValor\nR$ 180,00",
+      "quote": "14:52 87% Valor R$ 180,00",
       "kind": "proven",
       "txn": "E00000000202611101905EXEMPL003"
     },
@@ -100,5 +105,6 @@
     }
   ],
   "rejected": [],
-  "traces": "traces/v0_cida.jsonl"
+  "set_aside": {},
+  "traces": "sentry"
 }
