@@ -4,17 +4,27 @@
     "folder": "samples/carlos",
     "month": "2026-11",
     "made": "with the first samples, never run by any version until now",
-    "proven": {"USD": 1227.50},
-    "declared": {"USD": 90.00},
-    "not_counted": ["pay_2026-11-13_out.jpg: money he SENT (bike shop)"],
+    "proven": {
+      "USD": 1227.5
+    },
+    "declared": {
+      "USD": 90.0
+    },
+    "not_counted": [
+      "pay_2026-11-13_out.jpg: money he SENT (bike shop)"
+    ],
     "set_aside": []
   },
   "tereza": {
     "folder": "samples/holdout/tereza",
     "month": "2026-11",
     "made": "new for this check: a manicure in Recife, with traps for the date check",
-    "proven": {"BRL": 145.00},
-    "declared": {"BRL": 120.00},
+    "proven": {
+      "BRL": 145.0
+    },
+    "declared": {
+      "BRL": 120.0
+    },
     "not_counted": [
       "pix_2026-11-16_bruna_again.jpg: same Pix as pix_2026-11-09_bruna.jpg",
       "pix_2026-11-18_esmaltes.jpg: money she SENT (nail polish)"
@@ -22,6 +32,24 @@
     "set_aside": [
       "pix_2026-11-31_luana.jpg: impossible date 31/11/2026",
       "pix_2026-10-28_carla.jpg: dated in October, outside the month"
+    ]
+  },
+  "rosa": {
+    "folder": "samples/holdout/rosa",
+    "month": "2026-11",
+    "made": "after the v4.1 fixes, to test them on a set they were not written against: a house cleaner in the US",
+    "proven": {
+      "USD": 380.0
+    },
+    "declared": {
+      "USD": 120.0
+    },
+    "not_counted": [
+      "pay_2026-11-20_rosa_paid.jpg: money she SENT (cleaning supplies)",
+      "pay_2026-11-14_again.jpg: same transaction as pay_2026-11-14.jpg"
+    ],
+    "set_aside": [
+      "pay_2026-12-03.jpg: dated December, outside the month"
     ]
   }
 }

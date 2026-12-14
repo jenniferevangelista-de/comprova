@@ -132,6 +132,14 @@ def holdout():
     # a real Pix, but from October: not this month's income
     pix_receipt(t / "pix_2026-10-28_carla.jpg", direction="recebido", amount="95,00", when="28/10/2026 18:10", other=carla[0], other_doc=carla[1], txn="E00000000202610281810EXEMPLO14")
     pix_receipt(t / "pix_2026-11-18_esmaltes.jpg", direction="enviado", amount="40,00", when="18/11/2026 10:30", other="Loja de Esmaltes (fictícia)", other_doc="**.208.***/0001-**", txn="E00000000202611181030EXEMPLO15")
+    r = HERE / "holdout" / "rosa"
+    r.mkdir(parents=True, exist_ok=True)
+    app_payment(r / "pay_2026-11-07.jpg", amount="140.00", when="Nov 7, 2026 at 4:10 PM", other="Helen P. (fictional)", note="deep clean, thank you", txn="SP9K3L2M8N1B4V7C6X5Z")
+    app_payment(r / "pay_2026-11-14.jpg", amount="240.00", when="Nov 14, 2026 at 5:30 PM", other="Mark T. (fictional)", note="2 houses", txn="SP4H7J1K9L2Z8X3C6V5B")
+    app_payment(r / "pay_2026-11-14_again.jpg", amount="240.00", when="Nov 14, 2026 at 5:30 PM", other="Mark T. (fictional)", note="2 houses", txn="SP4H7J1K9L2Z8X3C6V5B")
+    app_payment(r / "pay_2026-11-20_rosa_paid.jpg", amount="55.00", when="Nov 20, 2026 at 9:00 AM", other="Clean Supply Co. (fictional)", note="mops and spray", txn="SP2Q8W4E6R1T3Y5U7I9O", direction="out")
+    app_payment(r / "pay_2026-12-03.jpg", amount="140.00", when="Dec 3, 2026 at 3:45 PM", other="Helen P. (fictional)", note="deep clean", txn="SP7Y1U3I5O9P2A4S6D8F")
+    speak("Hi, this is Rosa. Last Sunday I cleaned an apartment for a neighbor, she paid me one hundred twenty dollars in cash.", "en_US-lessac-medium", r / "voice_1_cash")
     speak("Oi, é a Tereza. No sábado fiz as unhas de quatro madrinhas num casamento, recebi cento e vinte reais em dinheiro.", "pt_BR-faber-medium", t / "audio_1_casamento")
 
 
