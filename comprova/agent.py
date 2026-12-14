@@ -200,7 +200,8 @@ def dates_in(text: str) -> list[tuple[str, date | None]]:
         add(m.group(), m.group(3), m.group(2), m.group(1))
     for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", text):  # 2026-11-03
         add(m.group(), m.group(1), m.group(2), m.group(3))
-    for m in re.finditer(r"\b([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4})\b", text):  # Nov 2, 2026
+    # Nov 2, 2026 -- and as OCR often reads it, with the spaces gone: "Dec3,2026at3:45PM" (Rosa's trace)
+    for m in re.finditer(r"(?<![A-Za-z])([A-Za-z]{3})[a-z]*\.?\s*(\d{1,2}),\s*(\d{4})(?!\d)", text):
         mon = _MONTHS.get(m.group(1).lower())
         if mon:
             add(m.group(), m.group(3), mon, m.group(2))
@@ -390,6 +391,10 @@ def tool_record_payment(run: Run, args: dict) -> str:
     c = run.checks
     span = sentry_sdk.get_current_span()
 
+    # Carlos's v4.1 trace: a made-up amount for a SENT receipt hit the quote check three times and went to a person;
+    # it is simply not income, so say that first.
+    if c.sent_is_not_income and src.kind == "screenshot" and any(w in _norm(text) for w in SENT_WORDS):
+        raise Rejected(f"{sid} shows money the worker SENT, not income. Skip it")
     if c.quote_must_match:
         if not text:
             raise Rejected(f"read {sid} first")
@@ -397,14 +402,18 @@ def tool_record_payment(run: Run, args: dict) -> str:
             # Carlos's trace: Whisper wrote "$90", the model quoted "$90.00", was refused and gave up on the cash.
             # Hand back the exact words that hold that amount, so the next try can succeed.
             exact = sentence_with(text, amount)
-            hint = f' The words in {sid} that hold {amount:.2f} are: "{exact}". Quote those.' if exact else ""
+            if exact:
+                hint = f' The words in {sid} that hold {amount:.2f} are: "{exact}". Quote those.'
+            else:
+                # Carlos's v4.1 trace: the model offered 150.00, an amount the voice note never says, with an invented quote
+                have = [(n, sentence_with(text, n)) for n in dict.fromkeys(numbers_in(text)) if n >= 1]
+                hint = (f" {amount:.2f} is not in {sid} at all. The amounts it does hold: "
+                        + "; ".join(f'{n:.2f} in "{w}"' for n, w in have if w)) if have else ""
             raise Rejected(f"that quote is not in {sid}. Copy the words exactly as read_source returned them.{hint}")
         if not any(abs(n - amount) < 0.005 for n in numbers_in(quote)):
             found = numbers_in(quote)
             hint = f" Amounts in this quote: {', '.join(f'{n:.2f}' for n in found)}." if found else ""
             raise Rejected(f"the quote does not contain the amount {amount:.2f}.{hint}")
-    if c.sent_is_not_income and src.kind == "screenshot" and any(w in _norm(text) for w in SENT_WORDS):
-        raise Rejected(f"{sid} shows money the worker SENT, not income. Skip it")
 
     if c.voice_not_twice and src.kind == "voice_note":
         # Judge the whole sentence the quote comes from, not only the words the model chose to copy:

@@ -278,3 +278,24 @@ class UnseenSetFixes(unittest.TestCase):
         agent.tool_finish(run, {})
         self.assertTrue(run.finished)
         self.assertEqual(run.review, {})
+
+
+class V41Fixes(unittest.TestCase):
+    """Found by the v4.1 runs on Carlos and Rosa."""
+
+    def test_ocr_glued_date_is_still_read(self):
+        self.assertIn("outside", agent.date_problem("Helen P. paid you | $140.00 | Dec3,2026at3:45PM", "2026-11"))
+        self.assertEqual(agent.date_problem("Nov9,2026at8:02 PM", "2026-11"), "")
+
+    def test_made_up_amount_gets_the_real_ones(self):
+        run = make_run(texts={"voice_1": "Hey, it's Carlos. On Saturday I did six cash deliveries, $90 in cash total."})
+        with self.assertRaises(agent.Rejected) as e:
+            agent.tool_record_payment(run, {"source_id": "voice_1", "amount": 150, "quote": "I earned this much this month."})
+        self.assertIn('90.00 in "On Saturday I did six cash deliveries, $90 in cash total."', str(e.exception))
+
+    def test_sent_receipt_is_refused_as_sent_whatever_the_quote(self):
+        run = make_run(texts={"shot_4": "SamplePay\nYou paid Bike Fix Shop\n$38.00"})
+        with self.assertRaises(agent.Rejected) as e:
+            agent.tool_record_payment(run, {"source_id": "shot_4", "amount": 100, "quote": "100.00 USD"})
+        self.assertIn("SENT", str(e.exception))
+        self.assertIn("nothing to add", agent.settled(run, "shot_4"))
