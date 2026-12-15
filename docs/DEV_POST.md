@@ -38,7 +38,7 @@ Sentry Python SDK 3.x, with spans written by hand using the `gen_ai` conventions
 - `execute_tool <name>`: every tool call, with arguments and result. A refused `record_payment` is marked as an error, `error.type=Rejected`, and keeps the reason.
 - `set_conversation_id` per run, so each statement is one Conversation.
 
-This is Cida's statement in Sentry's AI agent conversations view (screenshots from the Sentry web app on my phone): 21 LLM calls, 25K tokens, 20 tool calls, and the 4 refused `record_payment` calls in red.
+This is Cida's statement in Sentry's AI agent conversations view (screenshots from the Sentry web app on my phone): 21 LLM calls, 25K tokens, and the 4 refused `record_payment` calls in red.
 
 ![Sentry web app: the Cida v4.2 conversation, its tool calls, and the refused record_payment calls in red](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/5-sentry-web-ui.jpg)
 
@@ -56,7 +56,7 @@ Six runs as Sentry's AI agent conversations record them (one conversation per st
 | v2, loop breaker + short memory | 40 (limit) | 48,474 | 462 s | R$ 1,760 + 380, never finished ❌ |
 | v3, done means done | 21 | 24,376 | 154 s | **R$ 1,760 + 200 ✅** |
 
-Same 3B model on a CPU in every row. Tokens and steps compare across all rows. **Time only compares v2 with v3**: v0 and v1 ran on a slower day of the same shared machine (about 35 ms per input token, against 5.9 ms for v3), so most of v0's 1,177 s is the machine, not the code.
+Same 3B model on a CPU in every row. (The naive agent re-run into Sentry, below, took 105 s against v0's 1,177 s: same code and files, on a quieter day of the shared machine.) Tokens and steps compare across all rows. **Time only compares v2 with v3**: v0 and v1 ran on a slower day of the same shared machine (about 35 ms per input token, against 5.9 ms for v3), so most of v0's 1,177 s is the machine, not the code.
 
 **Cost:** $0 in API fees, since the model runs on my own CPU, so Sentry shows no price for these calls. What a statement costs is CPU time: for v3, 154 s, of which about 143 s is model calls and the rest is OCR and Whisper. The same 25k input and 1k output tokens on a small hosted model would be a fraction of a cent; the point of running locally is that the worker's payslips never leave the machine.
 
@@ -73,7 +73,7 @@ Same 3B model on a CPU in every row. Tokens and steps compare across all rows. *
 
 Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole history was resent every step (32.5k input tokens for 808 output).
 
-**v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two `chat` spans end in an error at exactly 600 s, the client timeout. The run never reached `finish`. The guard worked; the agent was stuck.
+**v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two of the HTTP calls to the model (`POST …/v1/chat/completions`) end in an error at exactly 600 s, the client timeout. The run never reached `finish`. The guard worked; the agent was stuck.
 
 ### 3. How I fixed it
 
@@ -134,7 +134,8 @@ All five right again, but the new rule never had to fire, and the traces show wh
 
 ## Traces and Screenshots
 
-- Sentry project `comprova`. Traces: naive before `87aa39b52ca9459088f1174ba87f56fc`, Cida `25bd8970bc9547dc93c32abec421524d`, Jorge `4e7e992e94804f9a81d9421710a506df`, Rosa `8457b9f84b3d4acb85cf1dd2e40cda94`, Carlos `79fa60c5e610489890ae23d293f70b4a`, Tereza `d56b57b90760491f82721b907d8f65f1`.
+- v4.3 traces: Cida `c6522d47532d4af7820475e1f78ca483`, Carlos `7006cfab6b714661aa7aa4210d536bae` (the `shot_5`–`shot_9` run), Rosa `56841c8dc4164f41a2758ae691d5fb0f`, Jorge `90d4c05418644163804cea233db6d911`, Tereza `e4536a175709433cb9f6efe496ebb2b7`. Replayed v0–v3 conversations: `comprova-ae9f67046fe7`, `comprova-48deb60cc7e6`, `comprova-efe60aded94b`, `comprova-940d1373ee39`.
+- Sentry project `comprova`. v4.2 traces: naive before `87aa39b52ca9459088f1174ba87f56fc`, Cida `25bd8970bc9547dc93c32abec421524d`, Jorge `4e7e992e94804f9a81d9421710a506df`, Rosa `8457b9f84b3d4acb85cf1dd2e40cda94`, Carlos `79fa60c5e610489890ae23d293f70b4a`, Tereza `d56b57b90760491f82721b907d8f65f1`.
 - Apart from the phone screenshots of the Sentry web app, the images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand; the only words that are mine are the "wrong" notes in the before column, checked against the month's known answer.
 - v0 to v3 ran before I had a Sentry project, so the SDK wrote them to local files ([`traces/`](https://github.com/jenniferevangelista-de/comprova/tree/main/traces)). I sent those same spans to Sentry later, with their original timestamps and one extra attribute, `comprova.replayed_from` ([`tools/replay_to_sentry.py`](https://github.com/jenniferevangelista-de/comprova/blob/main/tools/replay_to_sentry.py)). In Sentry they show my double-instrumentation bug plainly: v0 has 36 LLM calls for 18 steps and v3 has 42 for 21, because each call was recorded twice until I turned the OpenAI integration off.
 

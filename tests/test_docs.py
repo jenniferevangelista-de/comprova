@@ -21,7 +21,8 @@ class DocsMatchSentry(unittest.TestCase):
             self.assertEqual(int(secs), round((c["endTimestamp"] - c["startTimestamp"]) / 1000), cid)
 
     def test_trace_ids_in_post_exist_in_sentry(self):
-        traces = {t for c in CONVS.values() for t in c["traceIds"]}
+        every = json.loads((ROOT / "docs/sentry/data/conversations_all.json").read_text())["data"]
+        traces = {t for c in every for t in c["traceIds"]}
         quoted = set(re.findall(r"`([0-9a-f]{32})`", (ROOT / "docs/DEV_POST.md").read_text()))
         self.assertTrue(quoted)
         self.assertLessEqual(quoted, traces)
