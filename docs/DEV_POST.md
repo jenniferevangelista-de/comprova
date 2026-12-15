@@ -75,6 +75,10 @@ Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole histor
 
 **v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two of the HTTP calls to the model (`POST …/v1/chat/completions`) end in an error at exactly 600 s, the client timeout. The run never reached `finish`. The guard worked; the agent was stuck.
 
+![Sentry web app, v1 replayed (conversation comprova-48deb60cc7e6): 22 LLM calls, 35K tokens, 9 errors; record_payment in red, and the model's own words: "cento e oitenta translates to 118.00", then "a persistent issue ... I'll manually insert 118.00"](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/6-sentry-v1-loop.jpg)
+
+*The v1 loop in the Sentry web app. Between refusals the model explains itself: it is sure "cento e oitenta" means 118, and its fix is to insert 118 again.*
+
 ### 3. How I fixed it
 
 - **Refusals that help.** "Quote does not contain 118.00" became "…Amounts in this quote: 180.00." `read_source` now appends the amounts the app parsed from spoken numbers.
