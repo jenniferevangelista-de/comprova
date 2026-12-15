@@ -50,12 +50,13 @@ Four more months, each with its correct answer committed to git **before** the a
 | 0.4 | Carlos (US): dollars labelled BRL; "$90" cash dropped over a "$90.00" quote | currency read from the source; refusals list the real amounts and their sentences |
 | 0.4.1 | Rosa (US): OCR glued `Dec3,2026at3:45PM`, a December receipt counted | date parser tolerates glued text |
 | 0.4.2 | — | **all five months right**, including Jorge, written after the last fix, on the first run |
+| 0.4.3 | the app closes the statement when the model repeats a stopped call | all five right again |
 
 Also in 0.4: impossible, future and out-of-month dates are flagged for a person; failed model calls are retried with backoff; `finish` is refused while a source with amounts is unsettled.
 
 ## In Sentry
 
-All 0.4.2 runs, and a re-run of the naive agent, are in the Sentry project `comprova`. The pictures are drawn from the Sentry CLI's own JSON ([`docs/sentry/data`](docs/sentry/data), [`make_images.py`](docs/sentry/make_images.py)):
+All 0.4.2 and 0.4.3 runs, a re-run of the naive agent, and v0 to v3 (replayed from local trace files) are in the Sentry project `comprova`; see [RESULTS.md](docs/RESULTS.md). The pictures are drawn from the Sentry CLI's own JSON ([`docs/sentry/data`](docs/sentry/data), [`make_images.py`](docs/sentry/make_images.py)):
 
 ![Six agent conversations in Sentry](docs/sentry/1-conversations.png)
 ![Every record_payment span, before and after](docs/sentry/2-before-after.png)

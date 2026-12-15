@@ -62,7 +62,7 @@ v4.3 adds one rule: when every source is settled and the model repeats a stopped
 | Rosa | right | 38 | 36 | 11 | 44,291 | 300 s |
 | Jorge | right | 21 | 20 | 5 | 26,159 | 271 s |
 
-The closing rule did not fire in these runs. Carlos's run is the outlier: the model asked for sources that don't exist (`shot_5` to `shot_9`). A second Cida run (`out/v43/cida.txt`, 21 steps, 134 s) was also right. The first Cida attempt was cut by a machine restart (conversation comprova-d0dc9051a825, 8 calls).
+The closing rule did not fire in these runs. Carlos's run is the outlier: the model asked for sources that don't exist (`shot_5` to `shot_9`). Cida took three attempts: the first was cut by a machine restart (comprova-d0dc9051a825, 8 calls); the second is the row above (`out/v43/cida_run1.txt`, comprova-dcd9f30d25e3, 219 s); a third (`out/v43/cida.txt`, 21 steps, 134 s) was also right and is not in the table.
 
 ## v0 to v3, replayed into Sentry
 
@@ -70,6 +70,7 @@ Sent with `tools/replay_to_sentry.py` from `traces/*.jsonl`. LLM calls are doubl
 
 | Version | Conversation | LLM calls (doubled) | Tool calls | Tool errors |
 |---|---|---|---|---|
+| v0 (crashed first attempt, the `metadata_errors` TypeError) | comprova-c96fa5bce151 | 4 | 2 | 2 |
 | v0 | comprova-ae9f67046fe7 | 36 | 18 | 0 |
 | v1 | comprova-48deb60cc7e6 | 22 | 11 | 9 |
 | v2 | comprova-efe60aded94b | 80 | 39 | 14 |

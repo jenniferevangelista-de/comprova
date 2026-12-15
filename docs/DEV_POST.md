@@ -73,11 +73,13 @@ Same 3B model on a CPU in every row. (The naive agent re-run into Sentry, below,
 
 Tokens: input per `chat` span grew from ~600 to ~3,000, because the whole history was resent every step (32.5k input tokens for 808 output).
 
+*v0 to v3 ran before I had a Sentry project: the SDK wrote their spans to local files, which I later replayed into Sentry with their original timestamps (`comprova.replayed_from`). In those replays every LLM call and its tokens appear twice, because of my own double-instrumentation bug (see below).*
+
 **v1 (with guards):** the guard refused 118 correctly, and then the trace showed something worse: **nine refusals in a row on the same voice note, the last seven with identical arguments and the same `Rejected` reason**. Each call got slower as the history grew, from 7 s to over 1,000 s, and two of the HTTP calls to the model (`POST …/v1/chat/completions`) end in an error at exactly 600 s, the client timeout. The run never reached `finish`. The guard worked; the agent was stuck.
 
-![Sentry web app, v1 replayed (conversation comprova-48deb60cc7e6): 22 LLM calls, 35K tokens, 9 errors; record_payment in red, and the model's own words: "cento e oitenta translates to 118.00", then "a persistent issue ... I'll manually insert 118.00"](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/6-sentry-v1-loop.jpg)
+![Sentry web app, v1 replayed (conversation comprova-48deb60cc7e6): 22 LLM calls (11 real, each recorded twice), 35K tokens (doubled), 9 errors; record_payment in red, and the model's own words: "cento e oitenta translates to 118.00", then "a persistent issue ... I'll manually insert 118.00"](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/6-sentry-v1-loop.jpg)
 
-*The v1 loop in the Sentry web app. Between refusals the model explains itself: it is sure "cento e oitenta" means 118, and its fix is to insert 118 again.*
+*The v1 loop in the Sentry web app (replayed; calls and tokens doubled, which is also why the user message appears twice). Between refusals the model explains itself: it is sure "cento e oitenta" means 118, and its fix is to insert 118 again.*
 
 ### 3. How I fixed it
 
@@ -124,7 +126,7 @@ Two more lessons from the traces went into v4: model calls that fail with a conn
 
 ### 5. Same code, different paths (v4.3)
 
-Rosa's v4.2 trace has 16 of its 31 tool calls refused: after every source was settled, the model kept sending the same stopped call for a December receipt, nine more times. v4.3 closes the statement itself in that case (`comprova.closed_by_app` on the agent span). I re-ran all five months into Sentry:
+Rosa's v4.2 trace has 16 of its 31 tool calls refused: after every source was settled, the model kept sending the same stopped call for a December receipt, 13 times. v4.3 closes the statement itself in that case (`comprova.closed_by_app` on the agent span). I re-ran all five months into Sentry:
 
 | Month | Result | LLM calls | Tool calls | Tool errors | Tokens | Time |
 |---|---|---|---|---|---|---|
@@ -134,7 +136,7 @@ Rosa's v4.2 trace has 16 of its 31 tool calls refused: after every source was se
 | Rosa | ✅ | 38 | 36 | 11 | 44,291 | 300 s |
 | Jorge | ✅ | 21 | 20 | 5 | 26,159 | 271 s |
 
-All five right again, but the new rule never had to fire, and the traces show why one good run proves little: same code, same files, temperature 0, different paths. Carlos took 32 model calls instead of 14 because the model asked for `shot_5` to `shot_9`, files that don't exist, and 23 tool calls were refused. The answer stayed right because the app refused every one of them; the cost was 2.8× the tokens. That's the next fix the traces point to: an unknown source id should come back with the list of real ones and count toward the loop breaker.
+All five right again, but the new rule never had to fire: same code, same files, temperature 0, different paths. Carlos asked for `shot_5` to `shot_9`, files that don't exist, and spent 2.8× the tokens; the answer stayed right only because the app refused every one. Next fix the traces point to: an unknown source id returns the real list and counts toward the loop breaker. Details in [RESULTS.md](https://github.com/jenniferevangelista-de/comprova/blob/main/docs/RESULTS.md).
 
 ## Traces and Screenshots
 
