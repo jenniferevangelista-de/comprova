@@ -49,3 +49,28 @@ From `sentry agent-conversation list na-s1i/comprova` (tool errors are refusals 
 | Jorge | comprova-30512d750648 | 13 | 13 | 2 | 15,000 | 119 s |
 
 The naive re-run reproduces the v0 bugs in Sentry (118, a Pix counted twice, the gas bill as income). It is faster than v0's 1,177 s because it ran on a quieter day of the same shared machine.
+
+## v4.3 in Sentry
+
+v4.3 adds one rule: when every source is settled and the model repeats a stopped call, the app closes the statement. From `sentry agent-conversation list` (saved in `docs/sentry/data/conversations_all.json`); logs in `out/v43`.
+
+| Month | Result | LLM calls | Tool calls | Tool errors | Tokens | Time |
+|---|---|---|---|---|---|---|
+| Cida | right | 20 | 20 | 4 | 24,004 | 219 s |
+| Tereza | right | 16 | 16 | 4 | 19,331 | 135 s |
+| Carlos | right | 32 | 44 | 23 | 44,353 | 561 s |
+| Rosa | right | 38 | 36 | 11 | 44,291 | 300 s |
+| Jorge | right | 21 | 20 | 5 | 26,159 | 271 s |
+
+The closing rule did not fire in these runs. Carlos's run is the outlier: the model asked for sources that don't exist (`shot_5` to `shot_9`). A second Cida run (`out/v43/cida.txt`, 21 steps, 134 s) was also right. The first Cida attempt was cut by a machine restart (conversation comprova-d0dc9051a825, 8 calls).
+
+## v0 to v3, replayed into Sentry
+
+Sent with `tools/replay_to_sentry.py` from `traces/*.jsonl`. LLM calls are doubled in these: the OpenAI integration was still on and recorded every chat call a second time.
+
+| Version | Conversation | LLM calls (doubled) | Tool calls | Tool errors |
+|---|---|---|---|---|
+| v0 | comprova-ae9f67046fe7 | 36 | 18 | 0 |
+| v1 | comprova-48deb60cc7e6 | 22 | 11 | 9 |
+| v2 | comprova-efe60aded94b | 80 | 39 | 14 |
+| v3 | comprova-940d1373ee39 | 42 | 21 | 4 |

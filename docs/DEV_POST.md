@@ -114,11 +114,25 @@ The v4.2 runs, and a re-run of the naive agent for the "before", all went to Sen
 
 Two more lessons from the traces went into v4: model calls that fail with a connection error or timeout are retried with backoff (`comprova.retries` on the chat span), and `finish` is refused while a source with amounts is still unsettled; the second time, those sources go to a person instead of silently vanishing.
 
+### 5. Same code, different paths (v4.3)
+
+Rosa's v4.2 trace has 16 of its 31 tool calls refused: after every source was settled, the model kept sending the same stopped call for a December receipt, nine more times. v4.3 closes the statement itself in that case (`comprova.closed_by_app` on the agent span). I re-ran all five months into Sentry:
+
+| Month | Result | LLM calls | Tool calls | Tool errors | Tokens | Time |
+|---|---|---|---|---|---|---|
+| Cida | ✅ | 20 | 20 | 4 | 24,004 | 219 s |
+| Tereza | ✅ | 16 | 16 | 4 | 19,331 | 135 s |
+| Carlos | ✅ | 32 | 44 | 23 | 44,353 | 561 s |
+| Rosa | ✅ | 38 | 36 | 11 | 44,291 | 300 s |
+| Jorge | ✅ | 21 | 20 | 5 | 26,159 | 271 s |
+
+All five right again, but the new rule never had to fire, and the traces show why one good run proves little: same code, same files, temperature 0, different paths. Carlos took 32 model calls instead of 14 because the model asked for `shot_5` to `shot_9`, files that don't exist, and 23 tool calls were refused. The answer stayed right because the app refused every one of them; the cost was 2.8× the tokens. That's the next fix the traces point to: an unknown source id should come back with the list of real ones and count toward the loop breaker.
+
 ## Traces and Screenshots
 
 - Sentry project `comprova`. Traces: naive before `87aa39b52ca9459088f1174ba87f56fc`, Cida `25bd8970bc9547dc93c32abec421524d`, Jorge `4e7e992e94804f9a81d9421710a506df`, Rosa `8457b9f84b3d4acb85cf1dd2e40cda94`, Carlos `79fa60c5e610489890ae23d293f70b4a`, Tereza `d56b57b90760491f82721b907d8f65f1`.
 - The images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand; the only words that are mine are the "wrong" notes in the before column, checked against the month's known answer.
-- Honest note: v0 to v3 were traced with the same spans into local JSONL files ([`traces/`](https://github.com/jenniferevangelista-de/comprova/tree/main/traces)) before I connected a Sentry project; the v0 bugs shown in Sentry come from re-running the naive agent there.
+- v0 to v3 ran before I had a Sentry project, so the SDK wrote them to local files ([`traces/`](https://github.com/jenniferevangelista-de/comprova/tree/main/traces)). I sent those same spans to Sentry later, with their original timestamps and one extra attribute, `comprova.replayed_from` ([`tools/replay_to_sentry.py`](https://github.com/jenniferevangelista-de/comprova/blob/main/tools/replay_to_sentry.py)). In Sentry they show my double-instrumentation bug plainly: v0 has 36 LLM calls for 18 steps and v3 has 42 for 21, because each call was recorded twice until I turned the OpenAI integration off.
 
 ## Bonus
 

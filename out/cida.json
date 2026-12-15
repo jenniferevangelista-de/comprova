@@ -12,10 +12,10 @@
     "sane_dates": true,
     "close_when_done": true
   },
-  "seconds": 218.9,
-  "steps": 20,
-  "tokens_in": 23182,
-  "tokens_out": 822,
+  "seconds": 134.0,
+  "steps": 21,
+  "tokens_in": 24413,
+  "tokens_out": 842,
   "finished": true,
   "totals": {
     "BRL": {
@@ -29,8 +29,8 @@
       "amount": 200.0,
       "currency": "BRL",
       "date": "",
-      "payer": "Dona Lúcia",
-      "quote": "200 reais",
+      "payer": "dona Lucia",
+      "quote": "200 reais em dinheiro, em mãos",
       "kind": "declared",
       "txn": ""
     },
@@ -81,11 +81,11 @@
       "args": {
         "source_id": "voice_1",
         "amount": 180.0,
-        "quote": "cento e oitenta",
+        "quote": "cento e oitenta cada vez pelo PIX",
         "date": "",
         "payer": "Dona Marta"
       },
-      "why": "this voice note talks about payments made through an app ('cento e oitenta'); the screenshots already prove those, so recording it would count them twice. From voice notes record only cash or payments with no screenshot"
+      "why": "this voice note talks about payments made through an app ('cento e oitenta cada vez pelo PIX'); the screenshots already prove those, so recording it would count them twice. From voice notes record only cash or payments with no screenshot"
     },
     {
       "tool": "record_payment",
@@ -111,7 +111,6 @@
         "source_id": "shot_6",
         "amount": 120.0,
         "quote": "R$ 120,00",
-        "currency": "BRL",
         "date": "2026-11-14",
         "payer": "Gas do Bairro (ficticio)"
       },
