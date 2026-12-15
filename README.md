@@ -50,7 +50,7 @@ Four more months, each with its correct answer committed to git **before** the a
 | 0.4 | Carlos (US): dollars labelled BRL; "$90" cash dropped over a "$90.00" quote | currency read from the source; refusals list the real amounts and their sentences |
 | 0.4.1 | Rosa (US): OCR glued `Dec3,2026at3:45PM`, a December receipt counted | date parser tolerates glued text |
 | 0.4.2 | — | **all five months right**, including Jorge, written after the last fix, on the first run |
-| 0.4.3 | the app closes the statement when the model repeats a stopped call | all five right again |
+| 0.4.3 | Rosa (US): the model sent the same stopped call 13 times after every source was settled | the app closes the statement in that case; all five right again |
 
 Also in 0.4: impossible, future and out-of-month dates are flagged for a person; failed model calls are retried with backoff; `finish` is refused while a source with amounts is unsettled.
 
