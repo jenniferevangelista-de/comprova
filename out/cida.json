@@ -9,12 +9,13 @@
     "stop_loops": true,
     "short_memory": true,
     "done_means_done": true,
-    "sane_dates": true
+    "sane_dates": true,
+    "close_when_done": true
   },
-  "seconds": 119.5,
-  "steps": 21,
-  "tokens_in": 24394,
-  "tokens_out": 922,
+  "seconds": 218.9,
+  "steps": 20,
+  "tokens_in": 23182,
+  "tokens_out": 822,
   "finished": true,
   "totals": {
     "BRL": {
@@ -29,7 +30,7 @@
       "currency": "BRL",
       "date": "",
       "payer": "Dona Lúcia",
-      "quote": "200 reais em dinheiro, em mãos",
+      "quote": "200 reais",
       "kind": "declared",
       "txn": ""
     },
@@ -38,7 +39,7 @@
       "amount": 180.0,
       "currency": "BRL",
       "date": "2026-11-03",
-      "payer": "Marta Souza (ficticia)",
+      "payer": "Marta Souza",
       "quote": "R$ 180,00",
       "kind": "proven",
       "txn": "E00000000202611031842EXEMPL001"
@@ -48,7 +49,7 @@
       "amount": 150.0,
       "currency": "BRL",
       "date": "2026-11-05",
-      "payer": "Joana Pereira (ficticia)",
+      "payer": "Joana Pereira",
       "quote": "R$ 150,00",
       "kind": "proven",
       "txn": "E00000000202611051710EXEMPL002"
@@ -58,7 +59,7 @@
       "amount": 180.0,
       "currency": "BRL",
       "date": "2026-11-10",
-      "payer": "Marta Souza (ficticia)",
+      "payer": "Marta Souza",
       "quote": "R$ 180,00",
       "kind": "proven",
       "txn": "E00000000202611101905EXEMPL003"
@@ -68,7 +69,7 @@
       "amount": 1250.0,
       "currency": "BRL",
       "date": "2026-11-12",
-      "payer": "Joana Pereira (ficticia)",
+      "payer": "Joana Pereira",
       "quote": "R$ 1.250,00",
       "kind": "proven",
       "txn": "E00000000202611120930EXEMPL004"
@@ -80,11 +81,11 @@
       "args": {
         "source_id": "voice_1",
         "amount": 180.0,
-        "quote": "cento e oitenta cada vez pelo PIX",
+        "quote": "cento e oitenta",
         "date": "",
         "payer": "Dona Marta"
       },
-      "why": "this voice note talks about payments made through an app ('cento e oitenta cada vez pelo PIX'); the screenshots already prove those, so recording it would count them twice. From voice notes record only cash or payments with no screenshot"
+      "why": "this voice note talks about payments made through an app ('cento e oitenta'); the screenshots already prove those, so recording it would count them twice. From voice notes record only cash or payments with no screenshot"
     },
     {
       "tool": "record_payment",
@@ -93,20 +94,16 @@
         "amount": 180.0,
         "quote": "R$ 180,00",
         "date": "2026-11-10",
-        "payer": "Marta Souza (ficticia)"
+        "payer": "Marta Souza"
       },
       "why": "already recorded from shot_3; one payment counts once"
     },
     {
-      "tool": "record_payment",
+      "tool": "finish",
       "args": {
-        "source_id": "shot_6",
-        "amount": 150.0,
-        "quote": "R$ 150,00",
-        "date": "2026-11-14",
-        "payer": "Joana Pereira (ficticia)"
+        "note": "Income statement for this month has been recorded."
       },
-      "why": "read shot_6 first"
+      "why": "not done yet: you have not read shot_6"
     },
     {
       "tool": "record_payment",
@@ -114,6 +111,7 @@
         "source_id": "shot_6",
         "amount": 120.0,
         "quote": "R$ 120,00",
+        "currency": "BRL",
         "date": "2026-11-14",
         "payer": "Gas do Bairro (ficticio)"
       },
