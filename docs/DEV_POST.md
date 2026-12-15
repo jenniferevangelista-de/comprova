@@ -38,6 +38,10 @@ Sentry Python SDK 3.x, with spans written by hand using the `gen_ai` conventions
 - `execute_tool <name>`: every tool call, with arguments and result. A refused `record_payment` is marked as an error, `error.type=Rejected`, and keeps the reason.
 - `set_conversation_id` per run, so each statement is one Conversation.
 
+This is Cida's statement in Sentry's AI agent conversations view (screenshots from the Sentry web app on my phone): 21 LLM calls, 25K tokens, 20 tool calls, and the 4 refused `record_payment` calls in red.
+
+![Sentry web app: the Cida v4.2 conversation, its tool calls, and the refused record_payment calls in red](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/5-sentry-web-ui.jpg)
+
 Six runs as Sentry's AI agent conversations record them (one conversation per statement):
 
 ![Six agent conversations in Sentry: LLM calls, tool calls, tool errors, tokens and time per run](https://raw.githubusercontent.com/jenniferevangelista-de/comprova/main/docs/sentry/1-conversations.png)
@@ -131,7 +135,7 @@ All five right again, but the new rule never had to fire, and the traces show wh
 ## Traces and Screenshots
 
 - Sentry project `comprova`. Traces: naive before `87aa39b52ca9459088f1174ba87f56fc`, Cida `25bd8970bc9547dc93c32abec421524d`, Jorge `4e7e992e94804f9a81d9421710a506df`, Rosa `8457b9f84b3d4acb85cf1dd2e40cda94`, Carlos `79fa60c5e610489890ae23d293f70b4a`, Tereza `d56b57b90760491f82721b907d8f65f1`.
-- The images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand; the only words that are mine are the "wrong" notes in the before column, checked against the month's known answer.
+- Apart from the phone screenshots of the Sentry web app, the images above are rendered from the Sentry CLI's own JSON (`sentry agent-conversation list/view`, `sentry span view --json`), saved in [`docs/sentry/data`](https://github.com/jenniferevangelista-de/comprova/tree/main/docs/sentry/data) with the script that draws them. No number in them is typed by hand; the only words that are mine are the "wrong" notes in the before column, checked against the month's known answer.
 - v0 to v3 ran before I had a Sentry project, so the SDK wrote them to local files ([`traces/`](https://github.com/jenniferevangelista-de/comprova/tree/main/traces)). I sent those same spans to Sentry later, with their original timestamps and one extra attribute, `comprova.replayed_from` ([`tools/replay_to_sentry.py`](https://github.com/jenniferevangelista-de/comprova/blob/main/tools/replay_to_sentry.py)). In Sentry they show my double-instrumentation bug plainly: v0 has 36 LLM calls for 18 steps and v3 has 42 for 21, because each call was recorded twice until I turned the OpenAI integration off.
 
 ## Bonus
