@@ -9,12 +9,13 @@
     "stop_loops": true,
     "short_memory": true,
     "done_means_done": true,
-    "sane_dates": true
+    "sane_dates": true,
+    "close_when_done": true
   },
-  "seconds": 119.2,
-  "steps": 13,
-  "tokens_in": 14434,
-  "tokens_out": 566,
+  "seconds": 270.6,
+  "steps": 21,
+  "tokens_in": 24521,
+  "tokens_out": 1638,
   "finished": true,
   "totals": {
     "BRL": {
@@ -28,8 +29,8 @@
       "amount": 250.0,
       "currency": "BRL",
       "date": "",
-      "payer": "dona Helena",
-      "quote": "Fora isso, fiz um rebouco no sábado e recebi 250 reais em dinheiro.",
+      "payer": "",
+      "quote": "recebi 250 reais em dinheiro.",
       "kind": "declared",
       "txn": ""
     },
@@ -39,7 +40,7 @@
       "currency": "BRL",
       "date": "2026-11-06",
       "payer": "Helena Costa (ficticia)",
-      "quote": "R$ 450.00",
+      "quote": "Valor R$ 450.00",
       "kind": "proven",
       "txn": "E00000000202611061745EXEMPL021"
     },
@@ -49,7 +50,7 @@
       "currency": "BRL",
       "date": "2026-11-14",
       "payer": "Construtora Exemplo Ltda (ficticia)",
-      "quote": "R$ 1.500,00",
+      "quote": "Valor R$ 1.500,00",
       "kind": "proven",
       "txn": "E00000000202611141200EXEMPL022"
     }
@@ -58,24 +59,45 @@
     {
       "tool": "record_payment",
       "args": {
-        "source_id": "shot_3",
-        "amount": 310.0,
-        "quote": "R$ 310,00",
-        "date": "2026-11-21",
-        "payer": "Deposito de Material (ficticio)"
+        "source_id": "voice_1",
+        "amount": 250.0,
+        "quote": "O muro da dona Helena pagou pelo PIX.",
+        "date": "",
+        "payer": "dona Helena"
       },
-      "why": "shot_3 shows money the worker SENT, not income. Skip it"
+      "why": "the quote does not contain the amount 250.00."
     },
     {
       "tool": "record_payment",
       "args": {
-        "source_id": "shot_4",
+        "source_id": "voice_1",
         "amount": 250.0,
-        "quote": "R$ 250,00",
-        "date": "2026-11-15",
-        "payer": "Cliente (ficticio)"
+        "quote": "O muro da dona Helena pagou pelo PIX.",
+        "currency": "BRL"
       },
-      "why": "read shot_4 first"
+      "why": "the quote does not contain the amount 250.00."
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "voice_1",
+        "amount": 1.0,
+        "quote": "O muro da dona Helena pagou pelo PIX.",
+        "currency": "BRL"
+      },
+      "why": "the quote does not contain the amount 1.00."
+    },
+    {
+      "tool": "record_payment",
+      "args": {
+        "source_id": "shot_3",
+        "amount": 310.0,
+        "quote": "Valor R$ 310,00",
+        "currency": "BRL",
+        "date": "2026-11-21",
+        "payer": "Deposito de Material (ficticio)"
+      },
+      "why": "shot_3 shows money the worker SENT, not income. Skip it"
     }
   ],
   "set_aside": {

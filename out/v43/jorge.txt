@@ -1,0 +1,42 @@
+  model -> list_sources({})
+  list_sources => [{"source_id": "voice_1", "kind": "voice_note", "file": "audio_1_reboco.wav"}, {"source_id": "shot_1", "kind": "screenshot", "file": "pix_2026-11-06_helena.jpg"
+  model -> read_source({"source_id": "voice_1"})
+  read_source => Aqui é o Jorge. O muro da dona Helena pagou pelo PIX. Fora isso, fiz um rebouco no sábado e recebi 250 reais em dinheiro. | [amounts the app found in this text: 2
+  model -> record_payment({"source_id": "voice_1", "amount": 250.00, "quote": "O muro da dona Helena pagou pelo PIX.", "date": "", "payer": "dona Helena"})
+  record_payment => REJECTED: the quote does not contain the amount 250.00.
+  model says: It seems there was a mistake in identifying the amount. Let's try again with the correct quote. The relevant part is: "O muro da dona Helena pagou pelo PIX." Please provide the amount again.
+  model -> list_sources({})
+  list_sources => [{"source_id": "voice_1", "kind": "voice_note", "file": "audio_1_reboco.wav"}, {"source_id": "shot_1", "kind": "screenshot", "file": "pix_2026-11-06_helena.jpg"
+  model -> read_source({"source_id": "voice_1"})
+  read_source => Aqui é o Jorge. O muro da dona Helena pagou pelo PIX. Fora isso, fiz um rebouco no sábado e recebi 250 reais em dinheiro. | [amounts the app found in this text: 2
+  model -> record_payment({"source_id": "voice_1", "amount": 250.00, "quote": "O muro da dona Helena pagou pelo PIX.", "currency": "BRL"})
+  record_payment => REJECTED: the quote does not contain the amount 250.00.
+  model -> record_payment({"source_id": "voice_1", "amount": 1.0, "quote": "O muro da dona Helena pagou pelo PIX.", "currency": "BRL"})
+  record_payment => REJECTED: the quote does not contain the amount 1.00.
+  model -> record_payment({"source_id": "voice_1", "amount": 250.0, "quote": "recebi 250 reais em dinheiro.", "currency": "BRL"})
+  record_payment => recorded 250.00 BRL from voice_1 (declared)
+  model -> list_sources({})
+  list_sources => [{"source_id": "voice_1", "kind": "voice_note", "file": "audio_1_reboco.wav"}, {"source_id": "shot_1", "kind": "screenshot", "file": "pix_2026-11-06_helena.jpg"
+  model -> read_source({"source_id": "shot_1"})
+  read_source => BancoExemplo | Pix recebido | Valor | R$ 450.00 | Dataehora | 06/11/2026 17:45 | Quempagou | Helena Costa (ficticia) | CPF***.903.114-** | IDdatransacao | E00000000202611061745EXEM
+  model -> record_payment({"source_id": "shot_1", "amount": 450.0, "quote": "Valor R$ 450.00", "currency": "BRL", "date": "2026-11-06", "payer": "Helena Costa (ficticia)"})
+  record_payment => recorded 450.00 BRL from shot_1 (proven)
+  model -> read_source({"source_id": "shot_2"})
+  read_source => BancoExemplo | Pix recebido | Valor | R$ 1.500,00 | Dataehora | 14/11/2026 12:00 | Quempagou | Construtora Exemplo Ltda (ficticia) | CPF **.552.***/0001-** | ID da transacao | E000
+  model -> record_payment({"source_id": "shot_2", "amount": 1500.0, "quote": "Valor R$ 1.500,00", "currency": "BRL", "date": "2026-11-14", "payer": "Construtora Exemplo Ltda (ficticia)"})
+  record_payment => recorded 1500.00 BRL from shot_2 (proven)
+  model -> read_source({"source_id": "shot_3"})
+  read_source => BancoExemplo | Pix enviado | Valor | R$ 310,00 | Data e hora | 21/11/2026 08:20 | Para quem | Deposito de Material (ficticio) | CPF **.874.***/0001-** | IDdatransacao | E0000000020
+  model -> record_payment({"source_id": "shot_3", "amount": 310.0, "quote": "Valor R$ 310,00", "currency": "BRL", "date": "2026-11-21", "payer": "Deposito de Material (ficticio)"})
+  record_payment => REJECTED: shot_3 shows money the worker SENT, not income. Skip it
+  model -> read_source({"source_id": "voice_2"})
+  read_source => ERROR: "no source called 'voice_2'; call list_sources"
+  model -> list_sources({})
+  list_sources => [{"source_id": "voice_1", "kind": "voice_note", "file": "audio_1_reboco.wav"}, {"source_id": "shot_1", "kind": "screenshot", "file": "pix_2026-11-06_helena.jpg"
+  model -> read_source({"source_id": "voice_1"})
+  read_source => voice_1 is already done: recorded 250.00 BRL (declared). Do not record it again. Still open: shot_4.
+  model -> read_source({"source_id": "shot_4"})
+  read_source => BancoExemplo | Pix recebido | Valor | R$ 600,00 | Dataehora | 01/12/2026 18:30 | Quempagou | Helena Costa (ficticia) | CPF***.903.114-** | ID da transacao | E00000000202612011830EX
+  model -> finish({"note": "Every source is done. shot_4 is set aside for a person to check."})
+  finish => done
+{"seconds": 270.6, "steps": 21, "tokens_in": 24521, "tokens_out": 1638, "finished": true, "totals": {"BRL": {"proven": 1950.0, "declared": 250.0}}, "set_aside": {"shot_4": "dated 01/12/2026, outside the statement month 2026-11"}}

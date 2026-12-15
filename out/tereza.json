@@ -9,12 +9,13 @@
     "stop_loops": true,
     "short_memory": true,
     "done_means_done": true,
-    "sane_dates": true
+    "sane_dates": true,
+    "close_when_done": true
   },
-  "seconds": 103.6,
+  "seconds": 135.5,
   "steps": 16,
   "tokens_in": 18578,
-  "tokens_out": 758,
+  "tokens_out": 753,
   "finished": true,
   "totals": {
     "BRL": {
