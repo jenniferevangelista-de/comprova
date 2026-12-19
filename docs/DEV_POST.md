@@ -1,6 +1,7 @@
 ---
 title: My income agent counted a cleaner's Pix twice. Sentry traces showed me where, and why it then got stuck.
-published: false
+published: true
+cover_image: https://jenniferevangelista-de.github.io/comprova/comprova-cover.png
 tags: devchallenge, sentrychallenge, ai, python
 ---
 
@@ -23,7 +24,7 @@ She sends what she already has: the receipts in her phone, plus a voice note (*"
 
 ## Demo
 
-🎥 **Demo video (2 min, narrated):** https://github.com/jenniferevangelista-de/comprova/blob/main/docs/comprova-demo.mp4
+🎥 **Demo video (2 min, narrated):** https://jenniferevangelista-de.github.io/comprova/
 
 ## Code
 
